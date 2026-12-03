@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "newsreader",
+  "red-hat",
+  "zilla"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-03T17:20:37.785Z",
+   "seed": "cb536e45"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-03T17:22:39.053Z",
+   "seed": "7e5ce3d5"
+  }
+ ]
+}

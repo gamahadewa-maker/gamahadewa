@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="id" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VOSS Global Propertindo: pengelola penginapan untuk pemilik properti</title>
+<meta name="description" content="VOSS mengelola 17 guest house, kostel, dan hotel di Samarinda, Balikpapan, Jakarta dan Bogor, Tarakan, serta Tana Tidung. Properti tetap milik Anda.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VOSS Global Propertindo: pengelola penginapan untuk pemilik properti">
+<meta property="og:description" content="17 properti dan 500+ kamar dikelola VOSS di Kalimantan dan Jabodetabek.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="voss-mark.png" type="image/png">
+<meta name="theme-color" content="#f3f5f8">
+<link rel="canonical" href="https://vossglobal.id/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f3f5f8; --p-surface: #e4e6ea; --p-ink: #0b1a33; --p-muted: #59657a;
+  --p-accent: #1c2944; --p-accent-ink: #f3f5f8; --p-action: #1c2944; --p-action-ink: #f3f5f8;
+  --p-inv-bg: #0b1a33; --p-inv-surface: #18273f; --p-inv-ink: #f3f5f8; --p-inv-muted: #919aa8;
+  --p-inv-accent: #f3f5f8; --p-inv-accent-ink: #0b1a33; --p-inv-action: #f3f5f8; --p-inv-action-ink: #0b1a33;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.018em; --display-tracking-xl: -0.025em; --ly-scale: 1.06;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the client's logo tile, the owner dashboard drawn inside the hero's visual, the screenshot's frame -->
+<style>
+  .nav__logo img, .footer-logo img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+  /* the hero's visual: the VOSS Stay owner dashboard, the client's own product, drawn in HTML */
+  .vs-dash { position: absolute; inset: 48px 0 0 48px; background: #fff; border-radius: 14px 0 0 0;
+    box-shadow: 0 1px 0 rgba(11,26,51,.06), 0 24px 60px -24px rgba(11,26,51,.25); padding: 24px 28px;
+    font-family: var(--font-text); color: var(--p-ink); overflow: hidden; }
+  .vs-dash__top { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .vs-dash__top img { width: 28px; height: 28px; border-radius: 7px; }
+  .vs-dash__top b { font-weight: 600; } .vs-dash__top span { color: var(--p-muted); }
+  .vs-dash__lbl { margin-top: 24px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-muted); }
+  .vs-dash__kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+  .vs-kpi { background: var(--p-bg); border-radius: 10px; padding: 14px 16px; }
+  .vs-kpi small { display: block; font-size: 13px; color: var(--p-muted); }
+  .vs-kpi strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.15; margin-top: 4px; font-variant-numeric: lining-nums; }
+  .vs-kpi em { font-style: normal; font-size: 13px; color: var(--p-muted); }
+  .vs-rooms { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .vs-rooms span { font-size: 13px; padding: 6px 10px; border-radius: 999px; background: var(--p-bg); }
+  .vs-rooms span b { font-weight: 600; margin-right: 4px; }
+  .vs-pay { margin-top: 12px; border-top: 1px solid var(--p-surface); }
+  .vs-pay li { display: flex; justify-content: space-between; font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--p-surface); }
+  .vs-pay li span:last-child { font-weight: 600; }
+  @media (max-width: 1023px) and (min-width: 640px) { #harga { --h: 2; } }
+  @media (max-width: 639px) { #harga .plan-for { display: none; } }
+  .vs-bars { display: flex; align-items: flex-end; gap: 10px; height: 96px; margin-top: 12px; }
+  .vs-bars i { flex: 1; height: calc(var(--v) * 100%); background: var(--p-accent); border-radius: 4px 4px 0 0; opacity: .85; }
+  @media (min-width: 640px) and (max-width: 1023px) { #kemitraan .frame, #cara-kerja .frame { aspect-ratio: 4 / 3; height: auto; } }
+  @media (max-width: 639px) { .vs-dash { inset: 24px 0 0 16px; padding: 16px; } .vs-kpi strong { font-size: 24px; } }
+  /* the real screenshot: shown whole, from its top left corner */
+  #voss-stay .frame img { object-fit: cover; object-position: 0 0; }
+  .occ { display: block; width: 100%; height: auto; font-family: var(--font-text); }
+  .occ__grid { stroke: rgba(11,26,51,.12); stroke-width: 1; }
+  .occ__tick { font-size: 13px; fill: var(--p-muted); text-anchor: middle; }
+  .occ__name { font-size: 16px; fill: var(--p-ink); }
+  .occ__before { fill: #9aa3b2; } .occ__after { fill: var(--p-accent); }
+  .occ-key { display: inline-block; width: 14px; height: 10px; border-radius: 5px; margin-right: 6px; vertical-align: middle; }
+  .occ-key--before { background: #9aa3b2; } .occ-key--after { background: var(--p-accent); }
+  @media (max-width: 639px) { #kemitraan .wrap > .grid, #cara-kerja .wrap > .grid { display: contents; } #kemitraan .frame, #cara-kerja .frame { height: 100%; aspect-ratio: auto; } }
+  .track { width: 100%; border-collapse: collapse; font-size: var(--t-small, 15px); }
+  .track th, .track td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--p-surface); vertical-align: top; }
+  .track th { font-weight: 500; color: var(--p-muted); }
+  .track td:last-child { font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<!-- type: service (site-kind other)
+     deal: hero split, nav nav-centre, close close-type (close-photo dealt, no photograph: dealt again), footer footer-columns,
+     rhythm space, buttons block, mark: the client's own V tile (initial dealt), palette: the client's navy (start.mjs brand), type newsreader
+     moments: word-highlight in #mitra (photo-chapters dealt first, no photographs: dealt again) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Langsung ke isi</a>
+    <a class="nav__logo" href="#top"><img src="voss-mark.png" alt="" width="32" height="32">VOSS</a>
+    <nav class="nav__links" aria-label="Utama">
+      <div class="nav__item"><a class="nav__link" href="#kemitraan">Kemitraan</a></div>
+      <div class="nav__item"><a class="nav__link" href="#voss-stay">VOSS Stay</a></div>
+      <div class="nav__item"><a class="nav__link" href="#harga">Harga</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cara-kerja">Cara kerja</a></div>
+      <div class="nav__item"><a class="nav__link" href="#portofolio">Portofolio</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://stay.vossglobal.id">Masuk</a>
+      <a class="btn btn--primary" href="#contact">Jadwalkan konsultasi</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <h1 id="hero-h">Pengelola penginapan untuk pemilik properti</h1>
+        <p class="hero__lead">VOSS menjalankan guest house, kostel, dan hotel milik Anda, dari front office sampai harga di OTA. Saat ini 17 properti dan lebih dari 500 kamar.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact">Jadwalkan konsultasi<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#kemitraan">Bandingkan skema</a></div>
+      </div>
+      <div class="hero__media span-6 start-7" style="background: var(--p-surface)" role="img" aria-label="Dashboard owner VOSS Stay: pendapatan kamar, okupansi, status kamar, dan pembayaran hari ini">
+        <div class="vs-dash" aria-hidden="true">
+          <div class="vs-dash__top"><img width="160" height="160" src="voss-mark.png" alt=""><b>VOSS Stay</b><span>Dashboard owner · bulan ini</span></div>
+          <div class="vs-dash__kpis">
+            <div class="vs-kpi"><small>Pendapatan kamar</small><strong>Rp48,4 jt</strong><em>diterima Rp46,2 jt</em></div>
+            <div class="vs-kpi"><small>Okupansi</small><strong>78%</strong><em>323 room-night</em></div>
+            <div class="vs-kpi"><small>Kamar terisi</small><strong>14/17</strong><em>hari ini</em></div>
+            <div class="vs-kpi"><small>ADR</small><strong>Rp150 rb</strong><em>rata-rata per malam</em></div>
+          </div>
+          <p class="vs-dash__lbl">Status kamar</p>
+          <div class="vs-rooms"><span><b>VC</b>2</span><span><b>OC</b>12</span><span><b>VD</b>2</span><span><b>OOO</b>1</span></div>
+          <p class="vs-dash__lbl">Pembayaran masuk hari ini</p>
+          <ul class="vs-pay">
+            <li><span>Kamar 806 · Transfer</span><span>Rp1,5 jt</span></li>
+            <li><span>Kamar 812 · QRIS</span><span>Rp250 rb</span></li>
+          </ul>
+          <p class="vs-dash__lbl">Pendapatan harian</p>
+          <div class="vs-bars"><i style="--v:.55"></i><i style="--v:.7"></i><i style="--v:.62"></i><i style="--v:.8"></i><i style="--v:.74"></i><i style="--v:.92"></i><i style="--v:.86"></i></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="mitra" data-moment="word-highlight" aria-label="Cara VOSS bermitra">
+    <div class="wrap">
+      <p class="t-label">Sejak 2025</p>
+      <p class="mo-wh__text">Properti tetap milik Anda. Tim VOSS merekrut staf, menerapkan SOP, menata harga di Traveloka, tiket.com, dan Agoda, lalu melaporkan hasilnya tiap bulan, dengan uang tamu masuk ke <strong>rekening bersama</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section g2m" id="kemitraan" aria-labelledby="kemitraan-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="kemitraan-h">Tiga skema kemitraan pengelolaan</h2>
+          <p>Skema dan durasi kerja sama dibicarakan setelah survei properti.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Management Agreement</span><p>Anda tetap pemilik usaha; VOSS menjalankan operasional harian.</p><span class="rows__value">MA / SOB</span></li>
+            <li><span class="rows__name">Sewa Properti</span><p>VOSS menyewa penginapan Anda; Anda menerima nilai sewa sesuai kontrak.</p><span class="rows__value">Leasing</span></li>
+            <li><span class="rows__name">Channel Manager</span><p>Anda mengelola sendiri; VOSS menata harga dan kamar di OTA.</p><span class="rows__value">CM</span></li>
+          </ul>
+          <a class="link" href="layanan.html#kemitraan">Bandingkan ketiganya</a>
+        </div>
+        <div class="frame frame--photo span-6 start-7">
+          <img width="691" height="489" class="frame__img" src="assets/img/urbanview-lounge.jpg" alt="Lounge Urbanview Mentari Kostel di Tarakan, properti yang dikelola VOSS" loading="lazy" data-source="client" data-subject="lounge Urbanview Mentari Kostel">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="voss-stay" aria-labelledby="voss-stay-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="voss-stay-h">VOSS Stay mencatat tamu dan pendapatan</h2>
+          <p class="t-lead">Sistem yang dipakai tim VOSS setiap hari, kini bisa dipakai owner lain, dengan atau tanpa kemitraan. Front office check-in dari tablet, nota terkirim ke WhatsApp tamu, dan owner melihat rekapnya dari HP.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Status kamar dari housekeeping</span></li>
+            <li><span class="rows__name">Potongan OTA terhitung otomatis</span></li>
+            <li><span class="rows__name">Laporan bulanan siap diunduh</span></li>
+          </ul>
+          <a class="link" href="voss-stay.html">Lihat fitur VOSS Stay</a>
+        </div>
+        <div class="frame frame--split span-6 start-7" style="background: var(--p-surface)">
+          <div class="stage stage--fade-br"><img width="1280" height="585" class="at-corner to-edge" style="--ax:56px;--ay:56px;--w:1280px;max-width:none;width:1280px;border-radius:10px" src="contoh-dashboard.jpg" alt="Dashboard VOSS Stay di laptop: grafik pendapatan, okupansi, dan ADR" loading="lazy" data-source="client" data-subject="VOSS Stay dashboard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="--hm: 2" id="harga" aria-labelledby="harga-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="harga-h">Harga layanan VOSS</h2>
+        <p>Mulai dari yang Anda butuhkan sekarang, naikkan kapan saja.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--plan span-4">
+          <div class="ic-stack"><span class="ic-tile ic-tile--48"><img loading="lazy" width="48" height="48" class="ic" src="assets/icons/xlsx.svg" alt="Excel"></span><span class="ic-tile ic-tile--48"><img loading="lazy" width="48" height="48" class="ic" src="assets/icons/pdf.svg" alt="PDF"></span></div>
+          <h3>Template & SOP</h3>
+          <p class="muted plan-for">Untuk penginapan kecil yang mulai merapikan pencatatan</p>
+          <div class="price"><span class="t-stat">Rp49.999</span></div>
+          <p class="t-small muted">Sekali bayar, file Excel dan PDF</p>
+          <a class="btn btn--secondary" href="layanan.html#template">Lihat paket template</a>
+          <ul class="checks">
+            <li>Buku tamu otomatis</li>
+            <li>SOP front office dan housekeeping</li>
+            <li>Format laporan owner</li>
+          </ul>
+        </article>
+        <article class="card card--plan span-4">
+          <div class="ic-stack"><span class="ic-tile ic-tile--48"><img loading="lazy" width="48" height="48" class="ic" src="assets/icons/whatsapp.svg" alt="WhatsApp"></span></div>
+          <h3>VOSS Stay Basic</h3>
+          <p class="muted plan-for">Untuk owner yang ingin memantau dari HP</p>
+          <div class="price"><span class="t-stat">Rp1,5 jt</span><span class="muted">/bulan</span></div>
+          <p class="t-small muted">Aktivasi Rp5 jt, tablet disediakan</p>
+          <a class="btn btn--secondary" href="voss-stay.html">Lihat paket VOSS Stay</a>
+          <ul class="checks">
+            <li>Check-in digital dan nota WhatsApp</li>
+            <li>Laporan harian ke grup WhatsApp</li>
+            <li>Rekap pendapatan bulanan</li>
+          </ul>
+        </article>
+        <article class="card card--plan span-4">
+          <div class="ic-stack"><span class="ic-tile ic-tile--48"><img loading="lazy" width="48" height="48" class="ic" src="assets/icons/ui-users.svg" alt="Staf"></span></div>
+          <h3>Pendampingan</h3>
+          <p class="muted plan-for">Untuk properti yang butuh staf dan persiapan</p>
+          <div class="price"><span class="t-stat">Rp1,5 jt</span><span class="muted">/posisi</span></div>
+          <p class="t-small muted">Rekrutmen staf operasional, garansi pengganti 30 hari</p>
+          <a class="btn btn--secondary" href="layanan.html#pendampingan">Lihat pendampingan</a>
+          <ul class="checks">
+            <li>Training 3 hari di lokasi, Rp2 jt</li>
+            <li>Onboarding properti ±30 hari, Rp8,5 jt</li>
+            <li>Rekrutmen hingga level manajer</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="cara-kerja" aria-labelledby="cara-kerja-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="cara-kerja-h">Dikelola VOSS dalam 4 langkah</h2>
+          <ol class="rows">
+            <li><span class="rows__name">Survei properti</span><p>Kami melihat kondisi properti, pasar sekitar, dan harapan Anda.</p></li>
+            <li><span class="rows__name">Sepakati skema</span><p>Ruang lingkup, fee, dan rekening bersama ditulis dalam kontrak.</p></li>
+            <li><span class="rows__name">Siapkan operasional</span><p>Staf dilatih, VOSS Stay dipasang, listing OTA ditata ulang.</p></li>
+            <li><span class="rows__name">Terima laporan</span><p>Pantau dari HP setiap hari dan terima laporan tiap bulan.</p></li>
+          </ol>
+        </div>
+        <div class="frame frame--photo span-6 start-7">
+          <img width="508" height="489" class="frame__img" src="assets/img/urbanview-fasad.jpg" style="object-position: 50% 15%" alt="Urbanview Mentari Kostel di Tarakan pada malam hari, dengan papan nama VOSS di depan" loading="lazy" data-source="client" data-subject="fasad Urbanview Mentari Kostel">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portofolio" aria-labelledby="portofolio-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="portofolio-h">17 penginapan di lima wilayah</h2>
+          <p>Okupansi empat properti di Samarinda naik 20 sampai 28 poin setelah dikelola VOSS.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Samarinda</span><p>GoodSleep, RedDoorz, PM Noor Guest House, Alam Segar Kostel</p><span class="rows__value">5</span></li>
+            <li><span class="rows__name">Balikpapan</span><p>Graha Sylva, Hemra Hotel, GoodSleep</p><span class="rows__value">5</span></li>
+            <li><span class="rows__name">Jakarta dan Bogor</span><p>Arcadia, Tamastu House, Anemos Resort</p><span class="rows__value">5</span></li>
+            <li><span class="rows__name">Tarakan</span><p>Urbanview Mentari Kostel</p><span class="rows__value">1</span></li>
+            <li><span class="rows__name">Tana Tidung</span><p>Penginapan Acacia</p><span class="rows__value">1</span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <div class="frame" style="background: var(--p-surface); padding: 24px">
+            <svg class="occ" viewBox="0 0 600 440" role="img" aria-label="Okupansi empat properti di Samarinda sebelum dan sesudah dikelola VOSS: naik dari 40 sampai 60 persen menjadi 65 sampai 85 persen."><line x1="20" x2="20" y1="20" y2="392" class="occ__grid"/><text x="20" y="420" class="occ__tick">30%</text><line x1="113" x2="113" y1="20" y2="392" class="occ__grid"/><text x="113" y="420" class="occ__tick">40%</text><line x1="207" x2="207" y1="20" y2="392" class="occ__grid"/><text x="207" y="420" class="occ__tick">50%</text><line x1="300" x2="300" y1="20" y2="392" class="occ__grid"/><text x="300" y="420" class="occ__tick">60%</text><line x1="393" x2="393" y1="20" y2="392" class="occ__grid"/><text x="393" y="420" class="occ__tick">70%</text><line x1="487" x2="487" y1="20" y2="392" class="occ__grid"/><text x="487" y="420" class="occ__tick">80%</text><line x1="580" x2="580" y1="20" y2="392" class="occ__grid"/><text x="580" y="420" class="occ__tick">90%</text><text x="20" y="44" class="occ__name">GoodSleep near Samarinda Central Plaza</text><rect x="160" y="58" width="47" height="14" rx="7" class="occ__before"/><rect x="393" y="78" width="93" height="14" rx="7" class="occ__after"/><text x="20" y="136" class="occ__name">GoodSleep near GOR Kadrie Oening</text><rect x="160" y="150" width="93" height="14" rx="7" class="occ__before"/><rect x="347" y="170" width="93" height="14" rx="7" class="occ__after"/><text x="20" y="228" class="occ__name">RedDoorz near Big Mall Samarinda</text><rect x="113" y="242" width="93" height="14" rx="7" class="occ__before"/><rect x="347" y="262" width="93" height="14" rx="7" class="occ__after"/><text x="20" y="320" class="occ__name">RedDoorz near Big Mall Samarinda 2</text><rect x="207" y="334" width="93" height="14" rx="7" class="occ__before"/><rect x="440" y="354" width="93" height="14" rx="7" class="occ__after"/></svg>
+          </div>
+          <p class="t-small"><span class="occ-key occ-key--before"></span>Sebelum &nbsp; <span class="occ-key occ-key--after"></span>Setelah 4 sampai 6 bulan dikelola VOSS. Sumber: data internal VOSS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Pertanyaan pemilik properti</h2>
+          <p>Belum ada jawabannya di sini? Tanyakan langsung ke tim kami.</p>
+          <span class="ic-tile ic-tile--48"><img loading="lazy" width="48" height="48" class="ic" src="assets/icons/whatsapp.svg" alt="WhatsApp"></span>
+          <a class="link" href="#contact">Hubungi tim VOSS</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Apakah ada minimal jumlah kamar?</h3><p>Tidak ada batasan baku. Kami sarankan layanan yang sesuai dengan skala properti Anda.</p></div>
+          <div class="faq__item"><h3>Bisakah memakai VOSS Stay tanpa kemitraan?</h3><p>Bisa. VOSS Stay dipakai owner mana pun, dengan atau tanpa kemitraan pengelolaan.</p></div>
+          <div class="faq__item"><h3>Wilayah mana saja yang dilayani?</h3><p>Samarinda, Balikpapan, Jakarta dan Bogor, Tarakan, dan Tana Tidung. Untuk kota lain, ceritakan properti Anda dulu.</p></div>
+          <div class="faq__item"><h3>Ke mana pembayaran dikirim?</h3><p>Hanya ke rekening atas nama PT VOSS Global Propertindo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Ceritakan penginapan Anda ke tim VOSS</h2>
+        <p>Kirim kota dan jumlah kamar lewat WhatsApp; tim kami membalas untuk diskusi awal.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://wa.me/6285117806969?text=Halo%20VOSS%2C%20saya%20ingin%20konsultasi%20tentang%20penginapan%20saya.">Jadwalkan konsultasi<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img loading="lazy" src="voss-mark.png" alt="" width="32" height="32">VOSS</a>
+          <p class="footer__lede">Pengelola penginapan dari Balikpapan</p>
+          <p class="t-small muted">Panin Tower Lt. 8, Jl. Jenderal Sudirman, Balikpapan<br><a href="mailto:info@vossglobal.id">info@vossglobal.id</a> · WhatsApp <a href="https://wa.me/6285117806969">0851-1780-6969</a></p>
+        </div>
+        <div class="span-2 footer__col"><h3>Kemitraan</h3><ul><li><a href="management-agreement.html">Management Agreement</a></li><li><a href="sewa-properti.html">Sewa Properti</a></li><li><a href="channel-manager.html">Channel Manager</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>VOSS Stay</h3><ul><li><a href="voss-stay.html">Fitur dan paket</a></li><li><a href="https://stay.vossglobal.id">Masuk</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Harga</h3><ul><li><a href="layanan.html#template">Template & SOP</a></li><li><a href="layanan.html#pendampingan">Pendampingan</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Info</h3><ul><li><a href="#portofolio">Portofolio</a></li><li><a href="#faq">Pertanyaan</a></li><li><a href="#contact">Kontak</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 PT VOSS Global Propertindo &nbsp; <a href="kebijakan-privasi.html">Kebijakan Privasi</a> &nbsp; <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a></span>
+        <div class="socials"></div>
+        <span class="credits">Pembayaran resmi hanya ke rekening atas nama PT VOSS Global Propertindo.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<nav class="actionbar" aria-label="Aksi cepat">
+  <a class="btn btn--primary" href="#contact">Jadwalkan konsultasi</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>if(/vossglobal\.id$/.test(location.hostname)){const s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "35ea8fe46e4a43d6926891c60a0d856b"}';document.head.append(s)}</script>
+</body>
+</html>

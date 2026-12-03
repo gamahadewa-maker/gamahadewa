@@ -1,0 +1,27 @@
+[
+ {
+  "check": "phone-number",
+  "target": "p.t-small.muted",
+  "reason": "0851-1780-6969 is VOSS's own official WhatsApp, printed on the client's existing site"
+ },
+ {
+  "check": "phone-number",
+  "target": "a.btn.btn--primary",
+  "reason": "the close button opens VOSS's own official WhatsApp (wa.me), the booking channel of the client's existing site"
+ },
+ {
+  "check": "no-visual",
+  "target": "section#harga",
+  "reason": "this is the price section (pricing-three); the checker exempts price sections only by English names such as pricing"
+ },
+ {
+  "check": "copy-headings",
+  "target": "h2#voss-stay-h",
+  "reason": "the headings are Indonesian and do name the thing (VOSS Stay, harga layanan, wilayah); the checker reads English nouns only"
+ },
+ {
+  "check": "scroll-reveal",
+  "target": "div.closing__cta.close--type > a.btn.btn--primary",
+  "reason": "no reveal is written on the page: the colour step comes from the kit's own phone action bar (system.js) handing the action to the close button as it scrolls in"
+ }
+]
