@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampel ui-ux-pro-max · VOSS Global Propertindo</title>
+<!-- Sampel arah desain dari skill ui-ux-pro-max: Minimalism & Swiss Style, Cormorant + Montserrat,
+     aksen emas; warna diganti ke palet brand VOSS (Midnight Navy, silver, emas). Bukan pengganti index.html. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #020D1F; --navy-900: #0B1A33; --navy-800: #13233F; --silver: #C0C6CF; --gold: #B8912F; --gold-ink: #8A6A1C;
+    --paper: #F3F5F8; --card: #FFFFFF; --ink: #0B1A33; --muted: #4A5568; --line: #DCE1E8;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Montserrat", system-ui, sans-serif;
+    --wrap: 1200px; --r: 4px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* nav on the dark ground: the silver logo stays on navy, as the brand asks */
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--navy); border-bottom: 1px solid rgba(192,198,207,.14); }
+  .nav .wrap { display: flex; align-items: center; height: 72px; gap: 40px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--silver); font-family: var(--serif); font-size: 26px; letter-spacing: .12em; }
+  .logo img { width: 36px; height: 36px; }
+  .nav ul { display: flex; gap: 32px; list-style: none; margin-left: auto; }
+  .nav ul a { color: var(--silver); text-decoration: none; font-size: 14px; letter-spacing: .04em; padding: 12px 0; transition: color .2s; }
+  .nav ul a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 28px; border-radius: var(--r);
+    font: 600 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .btn--gold { background: var(--gold); color: var(--navy); }
+  .btn--gold:hover { background: #CDA445; }
+  .btn--line { border: 1px solid rgba(192,198,207,.5); color: #fff; }
+  .btn--line:hover { border-color: #fff; }
+  .btn--navy { background: var(--navy-900); color: #fff; }
+  .btn--navy:hover { background: var(--navy-800); }
+
+  /* hero */
+  .hero { background: var(--navy); color: #fff; padding: 96px 0 112px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--silver); }
+  .eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--gold); }
+  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -.01em; margin: 24px 0 28px; }
+  h1 em { font-style: italic; color: #E6D3A3; }
+  .lead { font-size: 18px; color: #C9CFD8; max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(192,198,207,.18); width: fit-content; }
+  .facts dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--silver); order: 2; }
+  .facts div { display: flex; flex-direction: column-reverse; gap: 4px; }
+  .facts dd { font-family: var(--serif); font-size: 44px; line-height: 1; font-variant-numeric: lining-nums; }
+  .shot { position: relative; }
+  .shot::before { content: ""; position: absolute; inset: -24px 40px 40px -24px; border: 1px solid rgba(184,145,47,.45); border-radius: var(--r); }
+  .shot img { position: relative; display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
+
+  /* sections */
+  section.block { padding: 112px 0; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+  .num { font-family: var(--serif); font-size: 20px; color: var(--gold-ink); letter-spacing: .1em; font-variant-numeric: lining-nums; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.08; margin-top: 12px; }
+  .head p { color: var(--muted); font-size: 17px; }
+  .schemes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .scheme { padding: 40px 32px 40px 0; border-right: 1px solid var(--line); }
+  .scheme + .scheme { padding-left: 32px; }
+  .scheme:last-child { border-right: 0; }
+  .tag { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; }
+  .scheme h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; margin: 12px 0 14px; }
+  .scheme p { color: var(--muted); }
+  .scheme .fit { margin-top: 20px; font-size: 14px; color: var(--ink); }
+  .scheme a.more { display: inline-block; margin-top: 24px; font-size: 14px; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+
+  .prices { background: #fff; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .plan { border: 1px solid var(--line); border-radius: var(--r); padding: 40px 32px; display: flex; flex-direction: column; gap: 16px; transition: border-color .2s, transform .2s; }
+  .plan:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .plan--featured { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .plan--featured p, .plan--featured li { color: #C9CFD8; } .plan--featured .price { color: #fff; }
+  .plan h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; }
+  .plan p { color: var(--muted); font-size: 15px; }
+  .plan .price { color: var(--ink); font-family: var(--serif); font-size: 48px; line-height: 1; font-variant-numeric: lining-nums; }
+  .price small { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-left: 6px; }
+  .plan--featured .price small { color: var(--silver); }
+  .plan ul { list-style: none; display: grid; gap: 10px; margin: 8px 0 16px; font-size: 15px; }
+  .plan li { display: flex; gap: 10px; }
+  .plan li::before { content: ""; flex: none; width: 14px; height: 1px; background: var(--gold); margin-top: 12px; }
+  .plan .btn { margin-top: auto; }
+  .badge { align-self: flex-start; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--navy); background: var(--gold); padding: 6px 10px; border-radius: 2px; }
+
+  .plan.plan--featured p, .plan.plan--featured li { color: #C9CFD8; }
+  .plan.plan--featured .price { color: #fff; }
+  .close { background: var(--navy-900); color: #fff; padding: 96px 0; }
+  .close .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .close h2 { margin: 0; max-width: 14em; }
+  .close p { color: var(--silver); margin-top: 12px; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; } .nav .btn { margin-left: auto; padding: 0 16px; font-size: 12px; }
+    .hero { padding: 56px 0 72px; } .hero .wrap, .head, .schemes, .plans { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 56px; } .facts { gap: 28px; } .facts dd { font-size: 34px; }
+    .shot::before { inset: -12px 20px 20px -12px; }
+    section.block { padding: 72px 0; } .head { gap: 16px; margin-bottom: 32px; }
+    .scheme, .scheme + .scheme { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="voss-mark.png" alt="" width="36" height="36">VOSS</a>
+    <ul>
+      <li><a href="#kemitraan">Kemitraan</a></li>
+      <li><a href="#harga">Harga</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a class="btn btn--gold" href="#kontak">Jadwalkan konsultasi</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Your gateway to smarter hospitality</p>
+        <h1>Pengelola penginapan untuk <em>pemilik properti</em></h1>
+        <p class="lead">VOSS menjalankan guest house, kostel, dan hotel milik Anda, dari front office sampai harga di OTA. Properti tetap milik Anda.</p>
+        <div class="actions">
+          <a class="btn btn--gold" href="#kontak">Jadwalkan konsultasi</a>
+          <a class="btn btn--line" href="#kemitraan">Bandingkan skema</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Properti</dt><dd>17</dd></div>
+          <div><dt>Kamar aktif</dt><dd>500+</dd></div>
+          <div><dt>Wilayah</dt><dd>5</dd></div>
+        </dl>
+      </div>
+      <div class="shot"><img src="contoh-dashboard.jpg" alt="Dashboard VOSS Stay: grafik pendapatan, okupansi, dan ADR" width="1280" height="585"></div>
+    </div>
+  </section>
+
+  <section class="block" id="kemitraan">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="num">01</p><h2>Tiga skema kemitraan pengelolaan</h2></div>
+        <p>Pilih tingkat keterlibatan yang paling nyaman. Skema dan durasi kerja sama dibicarakan setelah survei properti.</p>
+      </div>
+      <div class="schemes">
+        <article class="scheme">
+          <p class="tag">MA / SOB</p><h3>Management Agreement</h3>
+          <p>Anda tetap pemilik usaha. Tim VOSS menjalankan operasional harian, dengan rekening bersama dan laporan bulanan.</p>
+          <p class="fit">Cocok untuk owner yang ingin usahanya rapi tanpa turun langsung.</p>
+          <a class="more" href="management-agreement.html">Pelajari skema MA</a>
+        </article>
+        <article class="scheme">
+          <p class="tag">Leasing</p><h3>Sewa Properti</h3>
+          <p>VOSS menyewa dan menjalankan penginapan Anda; Anda menerima nilai sewa yang pasti sesuai kontrak.</p>
+          <p class="fit">Cocok untuk owner yang mengutamakan pemasukan tetap.</p>
+          <a class="more" href="sewa-properti.html">Pelajari skema sewa</a>
+        </article>
+        <article class="scheme">
+          <p class="tag">CM</p><h3>Channel Manager</h3>
+          <p>Anda tetap mengelola sendiri. VOSS menata harga dan kamar di Traveloka, tiket.com, dan Agoda.</p>
+          <p class="fit">Cocok untuk owner yang ingin penjualan online lebih optimal.</p>
+          <a class="more" href="channel-manager.html">Pelajari Channel Manager</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block prices" id="harga">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="num">02</p><h2>Harga layanan VOSS</h2></div>
+        <p>Mulai dari yang Anda butuhkan sekarang, lalu naik kelas ketika siap.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Template &amp; SOP</h3>
+          <p>Untuk penginapan kecil yang mulai merapikan pencatatan.</p>
+          <p class="price">Rp49.999<small>sekali bayar</small></p>
+          <ul><li>Buku tamu otomatis</li><li>SOP front office dan housekeeping</li><li>Format laporan owner</li></ul>
+          <a class="btn btn--navy" href="layanan.html#template">Lihat paket template</a>
+        </article>
+        <article class="plan plan--featured">
+          <span class="badge">Paling dicari</span>
+          <h3>VOSS Stay Basic</h3>
+          <p>Untuk owner yang ingin memantau dari HP. Aktivasi Rp5 jt, tablet disediakan.</p>
+          <p class="price">Rp1,5 jt<small>/bulan</small></p>
+          <ul><li>Check-in digital dan nota WhatsApp</li><li>Laporan harian ke grup WhatsApp</li><li>Rekap pendapatan bulanan</li></ul>
+          <a class="btn btn--gold" href="voss-stay.html">Minta demo VOSS Stay</a>
+        </article>
+        <article class="plan">
+          <h3>Pendampingan</h3>
+          <p>Untuk properti yang butuh staf dan persiapan operasional.</p>
+          <p class="price">Rp1,5 jt<small>/posisi</small></p>
+          <ul><li>Training 3 hari di lokasi, Rp2 jt</li><li>Onboarding properti ±30 hari, Rp8,5 jt</li><li>Garansi pengganti staf 30 hari</li></ul>
+          <a class="btn btn--navy" href="layanan.html#pendampingan">Lihat pendampingan</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close" id="kontak">
+  <div class="wrap">
+    <div><h2>Ceritakan penginapan Anda ke tim VOSS</h2><p>Kirim kota dan jumlah kamar lewat WhatsApp resmi 0851-1780-6969.</p></div>
+    <a class="btn btn--gold" href="https://wa.me/6285117806969?text=Halo%20VOSS%2C%20saya%20ingin%20konsultasi%20tentang%20penginapan%20saya.">Jadwalkan konsultasi</a>
+  </div>
+</footer>
+</body>
+</html>
