@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan Template · VOSS</title>
+<meta name="description" content="Form pemesanan paket template VOSS.">
+<link rel="icon" href="/voss-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/v3.css?v=1">
+<meta name="theme-color" content="#F6F1E7">
+<style>.legacy main{color:var(--ink)}.legacy main a{color:var(--accent)}</style>
+</head>
+<body>
+<div class="legacy">
+<a href="#isi" class="skip">Langsung ke isi</a>
+<header class="top">
+<div class="wrap">
+  <a href="/" class="brand" aria-label="VOSS Global Propertindo, ke beranda">
+    <img class="logo-navy" src="/voss-logo-navy.png" alt="VOSS Corporation" width="560" height="513">
+  </a>
+  <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu" id="menu-btn">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <nav class="nav" id="menu" aria-label="Menu utama">
+    <a href="/">Beranda</a><a href="/layanan.html" aria-current="page">Layanan</a><a href="/management-agreement.html">Kemitraan</a><a href="/voss-stay.html">VOSS Stay</a><a href="/#portofolio">Portofolio</a>
+    <a href="https://stay.vossglobal.id" class="masuk">Masuk</a>
+    <a href="https://wa.me/6285117806969" class="btn btn-dark">Jadwalkan konsultasi</a>
+  </nav>
+</div>
+</header>
+
+
+  <main id="isi" style="max-width: 1200px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <a href="/layanan.html" style="font-size: 14px; font-weight: 700; color: #4B5568; text-decoration: none">← Kembali ke Layanan</a>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5vw, 56px); line-height: 1.02; font-weight: 700; color: #020D1F">Pesan paket template</h1>
+      <p style="margin: 0; font-size: 16px; color: #4B5568">File dikirim ke email Anda setelah pembayaran dikonfirmasi admin.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px"><div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; background: #020D1F; color: #FFFFFF">1</span><span style="font-size: 14px; font-weight: 700; color: #020D1F">Isi data</span></div><div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; background: #020D1F; color: #FFFFFF">2</span><span style="font-size: 14px; font-weight: 700; color: #020D1F">Bayar &amp; upload bukti</span></div><div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; background: #FFFFFF; color: #9AA5B8; border: 1px solid #DDE1E7">3</span><span style="font-size: 14px; font-weight: 700; color: #9AA5B8">File dikirim ke email</span></div></div>
+    <form id="f_pesan" novalidate style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <p style="display: none" aria-hidden="true"><label>Jangan diisi <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div style="flex: 1.4 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <section style="background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 22px; padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #020D1F">1. Data pembeli</h2>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F">Paket<select name="paket" id="paket" required style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box"><option value="1">Paket 1 · Starter Penginapan Kecil · Rp49.999</option><option value="2">Paket 2 · SOP Operasional · Rp149.000</option><option value="3">Paket 3 · Manajemen &amp; Owner · Rp199.000</option><option value="B" selected>Bundling Paket 1 + 2 + 3 · Rp349.000</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F"><span>Nama lengkap</span><input type="text" name="nama" placeholder="Nama sesuai rekening pengirim" required  style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F"><span>Email</span><input type="email" name="email" placeholder="nama@email.com" required autocomplete="email" style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box"></label>
+          <span style="font-size: 13px; color: #4B5568; margin-top: -8px">File akan dikirim ke email ini. Pastikan benar.</span>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F"><span>Nomor WhatsApp</span><input type="tel" name="whatsapp" placeholder="08xxxxxxxxxx" required autocomplete="tel" style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F"><span>Nama penginapan <span style=&quot;font-weight: 500; color: #4B5568&quot;>(opsional)</span></span><input type="text" name="penginapan" placeholder="Contoh: Penginapan Melati"   style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F"><span>Kota <span style=&quot;font-weight: 500; color: #4B5568&quot;>(opsional)</span></span><input type="text" name="kota" placeholder="Contoh: Balikpapan"   style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box"></label>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 22px; padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #020D1F">2. Pembayaran</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #374151">Transfer sesuai total ke rekening resmi berikut, lalu upload bukti transfer.</p>
+          <div style="background: #020D1F; color: #FFFFFF; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #BCBFC5">BANK BRI</span>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+              <span style="font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: 0.04em">021201881588305</span>
+              <button type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('021201881588305'); this.textContent='Tersalin ✓'" style="font: inherit; font-size: 14px; font-weight: 800; color: #020D1F; background: #C9CED6; border: 0; padding: 10px 16px; border-radius: 10px; cursor: pointer">Salin nomor</button>
+            </div>
+            <span style="font-size: 15px; color: #C9CED6">a.n. <strong style="color: #FFFFFF">PT. VOSS GLOBAL PROPERTINDO</strong></span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: flex-start; background: #FFF7E6; border: 1px solid #F2D29B; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.55; color: #5C4310"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span>VOSS tidak pernah meminta pembayaran ke rekening atas nama pribadi. Pastikan nama penerima <strong>PT. VOSS GLOBAL PROPERTINDO</strong>.</span></div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #020D1F">Upload bukti transfer<input type="file" name="bukti" accept="image/*,application/pdf" required style="font: inherit; font-weight: 500; font-size: 16px; color: #0F172A; background: #FFFFFF; border: 1px solid #C9CED6; border-radius: 12px; padding: 13px 14px; width: 100%; box-sizing: border-box; padding: 11px"></label>
+          <span style="font-size: 13px; color: #4B5568; margin-top: -8px">Foto atau PDF, maksimal 8 MB.</span>
+        </section>
+      </div>
+      <aside style="flex: 1 1 320px; min-width: 0; position: sticky; top: 20px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #4B5568">RINGKASAN PESANAN</span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span id="ringkas-nama" style="font-size: 18px; font-weight: 800; color: #020D1F">Bundling Paket 1 + 2 + 3</span><span id="ringkas-isi" style="font-size: 14px; color: #4B5568">Starter, SOP Operasional, Manajemen &amp; Owner</span></div>
+        <div id="ringkas-normal" style="display: flex; justify-content: space-between; font-size: 15px; color: #4B5568; border-top: 1px solid #EEF0F3; padding-top: 14px"><span>Harga normal</span><span style="text-decoration: line-through">Rp397.999</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 700; color: #020D1F">Total transfer</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; color: #020D1F" id="ringkas-total">Rp349.000</span></div>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #374151"><input type="checkbox" name="setuju" required style="margin-top: 3px; width: 18px; height: 18px; flex: none"><span>Saya setuju dengan <a href="/syarat-ketentuan.html">Syarat &amp; Ketentuan</a> dan <a href="/kebijakan-privasi.html">Kebijakan Privasi</a>.</span></label>
+        <span id="p_err" role="alert" style="display:none;font-size:14px;line-height:1.5;color:#B42318;background:#FEF3F2;border:1px solid #FECDCA;border-radius:12px;padding:10px 12px"></span>
+        <button type="submit" id="p_go" style="font: inherit; font-size: 17px; font-weight: 800; color: #FFFFFF; background: #020D1F; border: 0; padding: 16px 20px; border-radius: 14px; cursor: pointer">Kirim pesanan</button>
+        <span style="font-size: 13px; line-height: 1.5; color: #4B5568">Setelah dikirim, Anda akan diarahkan untuk konfirmasi ke WhatsApp Admin VOSS.</span>
+      </aside>
+    </form>
+  </main>
+  </div>
+<footer class="foot-site">
+<div class="wrap">
+  <div class="fcol">
+    <img class="logo-silver" src="/voss-logo-silver.png" alt="VOSS Corporation" width="560" height="513" loading="lazy">
+    <span><b>PT VOSS Global Propertindo</b><br>Panin Tower Lt. 8, Grand Sudirman, Jl. Jenderal Sudirman No. 7, Balikpapan 76113</span>
+    <span><a href="mailto:info@vossglobal.id">info@vossglobal.id</a> · <a href="https://wa.me/6285117806969">0851-1780-6969</a></span>
+  </div>
+  <nav class="flinks" aria-label="Tautan bawah">
+    <div><b>Layanan</b><a href="/layanan.html#template">Template &amp; SOP</a><a href="/voss-stay.html">VOSS Stay</a><a href="/layanan.html#pendampingan">Pendampingan</a></div>
+    <div><b>Kemitraan</b><a href="/management-agreement.html">Management Agreement</a><a href="/sewa-properti.html">Sewa Properti</a><a href="/channel-manager.html">Channel Manager</a></div>
+    <div><b>Info</b><a href="/kebijakan-privasi.html">Kebijakan Privasi</a><a href="/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="https://stay.vossglobal.id">Masuk VOSS Stay</a></div>
+  </nav>
+</div>
+<div class="wrap fbar"><span>© 2026 PT VOSS Global Propertindo</span><span>Pembayaran resmi hanya ke rekening atas nama PT VOSS Global Propertindo.</span></div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('menu-btn'),m=document.getElementById('menu');if(!b||!m)return;
+  function tutup(){m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu')}
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Tutup menu':'Buka menu')});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))tutup()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')tutup()});
+})();
+</script>
+<script>
+(function(){var P={"1":["Paket 1 · Starter Penginapan Kecil","Buku tamu, rekap harian & bulanan, kalender okupansi. File Excel.","Rp49.999"],"2":["Paket 2 · SOP Operasional","SOP Front Office & Housekeeping, checklist kamar, 15 form siap cetak. PDF.","Rp149.000"],"3":["Paket 3 · Manajemen & Owner","Laporan bulanan owner, perjanjian pengelolaan, rekrutmen & KPI staf, kalkulator harga.","Rp199.000"],"B":["Bundling Paket 1 + 2 + 3","Starter, SOP Operasional, Manajemen & Owner","Rp349.000"]};
+var sel=document.getElementById("paket");var q=new URLSearchParams(location.search).get("paket");if(q&&P[q])sel.value=q;
+function upd(){var p=P[sel.value];document.getElementById("ringkas-nama").textContent=p[0];document.getElementById("ringkas-isi").textContent=p[1];document.getElementById("ringkas-total").textContent=p[2];document.getElementById("ringkas-normal").style.display=sel.value==="B"?"flex":"none";}
+sel.addEventListener("change",upd);upd();})();
+</script>
+<script>
+(function(){
+var URL_='https://hffjopecblclpzgwpuqw.supabase.co',KEY='sb_publishable_PXMi9-L7Fp3dljLlUtP6hQ_9wq3wyLZ',BUCKET='bukti-pesanan';
+var f=document.getElementById('f_pesan'),btn=document.getElementById('p_go'),err=document.getElementById('p_err'),busy=false;
+function say(m){err.textContent=m;err.style.display=m?'block':'none'}
+function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=Array.prototype.map.call(b,function(x){return(x+256).toString(16).slice(1)}).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+/* foto dikecilkan dulu (sisi terpanjang 1600 px, JPEG) supaya cepat terkirim */
+function kecilkan(file){return new Promise(function(ok){if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ok(file);return}
+  var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1600,w=img.naturalWidth,h=img.naturalHeight,r=Math.min(1,m/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    c.toBlob(function(b){ok(b&&b.size<file.size?b:file)},'image/jpeg',0.82)};img.onerror=function(){URL.revokeObjectURL(u);ok(file)};img.src=u})}
+async function unggah(blob){var ext=blob.type==='application/pdf'?'pdf':blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';
+  var d=new Date(),path=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'/'+uuid()+'.'+ext;
+  var url=URL_+'/storage/v1/object/'+BUCKET+'/'+path,h={'apikey':KEY,'Content-Type':blob.type||'image/jpeg','x-upsert':'false','cache-control':'3600'};
+  var r=await fetch(url,{method:'POST',headers:h,body:blob});
+  if(r.status===400||r.status===401||r.status===403){h.Authorization='Bearer '+KEY;r=await fetch(url,{method:'POST',headers:h,body:blob})}
+  if(!r.ok){var t='';try{t=(await r.json()).message||''}catch(e){}throw new Error('Bukti transfer gagal diunggah'+(t?' ('+t+')':'')+'. Coba lagi.')}
+  return path}
+async function rpc(fn,body){var r=await fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  var j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.message)||'Pesanan gagal dikirim. Coba lagi.');return j}
+f.addEventListener('submit',async function(e){e.preventDefault();if(busy)return;say('');
+  var v=function(n){var el=f.elements[n];return el?String(el.value||'').trim():''};
+  if(v('website')){location.href='/pesanan-terkirim.html';return}
+  var file=f.elements['bukti'].files[0];
+  if(!v('nama'))return say('Isi nama lengkap.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return say('Alamat email belum benar.');
+  if(v('whatsapp').replace(/\D/g,'').length<9)return say('Nomor WhatsApp belum benar.');
+  if(!file)return say('Upload bukti transfer dulu.');
+  if(!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(file.type))return say('Bukti transfer harus foto (JPG/PNG) atau PDF.');
+  if(file.size>8*1024*1024)return say('Ukuran file maksimal 8 MB.');
+  if(!f.elements['setuju'].checked)return say('Centang persetujuan Syarat & Ketentuan dulu.');
+  busy=true;var lbl=btn.textContent;btn.disabled=true;btn.style.opacity='.7';
+  try{btn.textContent='Mengunggah bukti…';var path=await unggah(await kecilkan(file));
+    btn.textContent='Mengirim pesanan…';
+    var res=await rpc('pesan_web_kirim',{p_paket:v('paket'),p_nama:v('nama'),p_email:v('email'),p_wa:v('whatsapp'),p_penginapan:v('penginapan')||null,p_kota:v('kota')||null,p_bukti:path});
+    var q=new URLSearchParams({kode:res.kode||'',paket:res.paket||'',total:String(res.harga||''),nama:v('nama')});
+    location.href='/pesanan-terkirim.html?'+q.toString();
+  }catch(x){say(x.message||String(x));btn.textContent=lbl;btn.disabled=false;btn.style.opacity='';busy=false}
+});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35ea8fe46e4a43d6926891c60a0d856b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
