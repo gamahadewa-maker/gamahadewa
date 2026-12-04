@@ -1,0 +1,628 @@
+<!doctype html>
+<!-- KONSEP A · COMMAND CENTER
+     kind: service + software (VOSS Stay) · deal: hero effect silk-folds (dark, quiet ground under a live app window),
+     band effect grain-gradient (closing), moment liquid-type (hero headline). Palette: VOSS navy/gold/silver.
+     Fonts: Sora (display), Figtree (text), JetBrains Mono (data). -->
+<html lang="id" data-type="software" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VOSS · Pengelolaan penginapan cerdas · Konsep A</title>
+<meta name="description" content="VOSS menjalankan guest house, kostel, dan hotel milik Anda dengan sistem VOSS Stay. 18 properti dan 500+ kamar di lima wilayah, terpantau dari HP.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="theme-color" content="#020D1F">
+<meta property="og:title" content="VOSS · Penginapan cerdas, owner tenang"><meta property="og:image" content="https://vossglobal.id/voss-logo.png">
+<link rel="icon" href="voss-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&amp;family=Figtree:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<style>
+:root {
+  --bg: #020D1F; --surface: #0B1A33; --surface-2: #112443; --ink: #F3F5F8; --muted: #A9B3C4; --line: rgba(192,198,207,.14);
+  --accent: #C9A142; --accent-ink: #020D1F; --gold-soft: #E9D9AE; --silver: #C0C6CF; --ok: #4FBF8A; --warn: #E0A84A; --bad: #E06A5A;
+  --font-display: "Sora", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 500; --display-tracking: -0.035em;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --gutter: 24px; --nav: 76px;
+  --t-lead: 19px; --t-h2: clamp(34px, 3.6vw, 56px);
+  --wrap: 1240px; --pad: clamp(20px, 4vw, 48px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav); background: var(--bg); }
+body { font: 400 17px/1.6 var(--font-text); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+.mono { font-family: var(--mono); font-feature-settings: "zero"; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* buttons: solid gold + outline; step on hover, press on click */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font: 600 16px/1 var(--font-text); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .18s ease, background .2s, border-color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn svg { width: 16px; height: 16px; transition: transform .2s; }
+.btn:hover svg { transform: translateX(3px); }
+.btn--gold { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 0 rgba(201,161,66,.5); }
+.btn--gold:hover { box-shadow: 0 10px 30px -10px rgba(201,161,66,.7); }
+.btn--line { border-color: rgba(192,198,207,.35); color: var(--ink); }
+.btn--line:hover { border-color: var(--gold-soft); background: rgba(255,255,255,.04); }
+.link { color: var(--ink); text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1.5px no-repeat; transition: background-size .3s; padding-bottom: 2px; }
+.link:hover { background-size: 100% 1.5px; }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--nav); background: rgba(2,13,31,.72); backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--line); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 32px; }
+.nav__logo img { height: 52px; width: auto; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin-left: auto; }
+.nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); padding: 10px 0; transition: color .2s; }
+.nav ul a:hover { color: var(--ink); }
+.nav .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.nav__menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; place-items: center; }
+.nav__menu svg { width: 20px; height: 20px; }
+
+/* sections: one screen each */
+main > section { min-height: 100svh; padding: calc(var(--nav) + var(--s-8)) 0 var(--s-8); display: flex; align-items: center; position: relative; }
+main > section > .wrap { width: 100%; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-soft); }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(201,161,66,.18); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.02; }
+h2 { font-size: var(--t-h2); margin-top: 18px; max-width: 18ch; }
+h2 em, h1 em { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; letter-spacing: -.01em; color: var(--gold-soft); }
+.sub { margin-top: 18px; color: var(--muted); font-size: var(--t-lead); max-width: 36em; }
+
+/* ===== hero ===== */
+.hero { overflow: hidden; isolation: isolate; }
+.hero__fx { position: absolute; inset: 0; z-index: -1; }
+.hero__fx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 25% 55%, rgba(2,13,31,.82), rgba(2,13,31,.35) 60%, rgba(2,13,31,.1)); pointer-events: none; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.08fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(46px, 5.6vw, 84px); margin: 22px 0 0; }
+.hero .lead { margin-top: 24px; font-size: 19px; color: #C9D1DE; max-width: 32em; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero .facts { display: flex; gap: 32px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); }
+.hero .facts b { display: block; font: 500 30px/1 var(--font-display); letter-spacing: -.02em; }
+.hero .facts span { font-size: 13px; color: var(--muted); }
+
+/* app frame (VOSS Stay, live HTML) */
+.app { position: relative; border-radius: 20px; background: linear-gradient(180deg, rgba(17,36,67,.92), rgba(11,26,51,.96)); border: 1px solid rgba(192,198,207,.2); box-shadow: 0 50px 100px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(201,161,66,.08), inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden; }
+.app__bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.app__bar img { height: 26px; width: auto; }
+.app__bar b { font: 600 14px/1.2 var(--font-text); }
+.app__bar small { display: block; font-size: 12px; color: var(--muted); }
+.app__live { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); color: var(--ok); letter-spacing: .06em; }
+.app__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: blip 2.4s ease-in-out infinite; }
+.app__sample { font: 500 11px/1 var(--mono); color: var(--accent-ink); background: var(--gold-soft); padding: 5px 9px; border-radius: 99px; letter-spacing: .04em; }
+@keyframes blip { 0%,100% { box-shadow: 0 0 0 0 rgba(79,191,138,.6); } 50% { box-shadow: 0 0 0 6px rgba(79,191,138,0); } }
+.app__body { padding: 18px; display: grid; gap: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.kpi { padding: 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.kpi small { display: block; font-size: 11.5px; color: var(--muted); }
+.kpi b { display: block; margin-top: 6px; font: 500 clamp(16px, 1.35vw, 21px)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+.kpi small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi i { display: block; margin-top: 6px; font: 400 11px/1 var(--mono); color: var(--ok); font-style: normal; }
+.kpi--hot { background: rgba(201,161,66,.12); border-color: rgba(201,161,66,.35); }
+.app__row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+.panel { padding: 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+.panel h4 { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; }
+.rooms { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.room { aspect-ratio: 1.25; border-radius: 6px; display: grid; place-items: center; font: 500 10.5px/1 var(--mono); color: var(--bg); transition: background .5s, transform .3s; }
+.room[data-s="oc"] { background: #7FA2D6; }
+.room[data-s="vc"] { background: var(--ok); }
+.room[data-s="vd"] { background: var(--warn); }
+.room[data-s="ooo"] { background: #5A6273; color: var(--ink); }
+.room.flip { transform: scale(1.12); }
+.legend { display: flex; gap: 12px; margin-top: 10px; font: 400 10.5px/1 var(--mono); color: var(--muted); }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 86px; }
+.bars span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #7FA2D6, rgba(127,162,214,.35)); transform-origin: bottom; animation: grow 3.2s ease-in-out infinite; }
+.bars span:nth-child(odd) { animation-delay: -.8s; }
+.bars span:last-child { background: linear-gradient(180deg, var(--accent), rgba(201,161,66,.35)); }
+@keyframes grow { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.86); } }
+.feed { display: grid; gap: 8px; margin-top: 12px; }
+.feed div { display: flex; align-items: center; gap: 10px; font-size: 12.5px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); animation: feed 3.6s ease-in-out infinite; }
+.feed div:nth-child(2) { animation-delay: 1.2s; }
+.feed .wa { width: 22px; height: 22px; border-radius: 6px; background: #1F7A45; display: grid; place-items: center; flex: none; }
+.feed .wa svg { width: 13px; height: 13px; }
+.feed small { margin-left: auto; font: 400 10.5px/1 var(--mono); color: var(--muted); }
+@keyframes feed { 0%,100% { border-color: var(--line); } 12% { border-color: rgba(79,191,138,.6); } 30% { border-color: var(--line); } }
+.app__float { position: absolute; left: -28px; bottom: -22px; padding: 12px 14px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 12.5px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); display: flex; gap: 10px; align-items: center; animation: bob 4s ease-in-out infinite; }
+.app__float b { display: block; font: 600 13px/1.2 var(--font-text); }
+.app__float i { width: 28px; height: 28px; border-radius: 8px; background: var(--gold-soft); display: grid; place-items: center; font-style: normal; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.hero__app { position: relative; }
+
+/* hero entrance (once on load) */
+[data-enter] .e { opacity: 0; transform: translateY(18px); animation: enter .9s cubic-bezier(.16,1,.3,1) forwards; }
+[data-enter] .e:nth-child(2) { animation-delay: .08s; } [data-enter] .e:nth-child(3) { animation-delay: .16s; } [data-enter] .e:nth-child(4) { animation-delay: .24s; } [data-enter] .e:nth-child(5) { animation-delay: .32s; }
+[data-enter] .hero__app.e { animation-delay: .25s; transform: translateY(28px) scale(.98); }
+@keyframes enter { to { opacity: 1; transform: none; } }
+
+/* ===== hub: one door ===== */
+.hub .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
+.hub__list { margin-top: 30px; display: grid; gap: 2px; }
+.hub__list a { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding .25s, color .2s; }
+.hub__list a:last-child { border-bottom: 1px solid var(--line); }
+.hub__list a:hover { padding-left: 8px; }
+.hub__list .mono { font-size: 12px; color: var(--accent); }
+.hub__list b { font: 500 18px/1.3 var(--font-display); letter-spacing: -.01em; }
+.hub__list small { display: block; font-size: 14px; color: var(--muted); font-weight: 400; font-family: var(--font-text); letter-spacing: 0; }
+.hub__list em { font-style: normal; font: 500 15px/1 var(--font-display); color: var(--gold-soft); white-space: nowrap; }
+.diagram { position: relative; aspect-ratio: 1 / .9; border-radius: 28px; border: 1px solid var(--line); background:
+  radial-gradient(circle at 50% 50%, rgba(201,161,66,.12), transparent 55%),
+  repeating-linear-gradient(0deg, transparent 0 39px, rgba(192,198,207,.05) 39px 40px),
+  repeating-linear-gradient(90deg, transparent 0 39px, rgba(192,198,207,.05) 39px 40px), var(--surface); overflow: hidden; }
+.diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.diagram .wire { stroke: rgba(192,198,207,.22); stroke-width: 1.2; fill: none; }
+.diagram .pulse { stroke: var(--accent); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-dasharray: 18 400; animation: run 3s linear infinite; filter: drop-shadow(0 0 6px rgba(201,161,66,.8)); }
+@keyframes run { from { stroke-dashoffset: 418; } to { stroke-dashoffset: 0; } }
+.node { position: absolute; transform: translate(-50%, -50%); padding: 10px 14px; border-radius: 12px; background: rgba(2,13,31,.85); border: 1px solid rgba(192,198,207,.22); font-size: 13.5px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: border-color .2s, transform .2s; }
+.node:hover { border-color: var(--accent); transform: translate(-50%, calc(-50% - 2px)); }
+.node small { display: block; font: 400 10.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #13284B, #07142A); border: 1px solid rgba(201,161,66,.5); box-shadow: 0 0 0 14px rgba(201,161,66,.06), 0 0 60px rgba(201,161,66,.25); }
+.core::before { content: ""; position: absolute; inset: -22px; border-radius: 50%; border: 1px dashed rgba(201,161,66,.35); animation: spin 30s linear infinite; }
+.core img { width: 72px; height: auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== partnership ===== */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+.card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: var(--r-lg); background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); border: 1px solid var(--line); text-decoration: none; transition: transform .25s, border-color .25s, background .25s; overflow: hidden; }
+.card:hover { transform: translateY(-2px); border-color: rgba(201,161,66,.45); }
+.card .mono { font-size: 12px; color: var(--accent); letter-spacing: .08em; }
+.card h3 { font-size: 28px; }
+.card p { color: var(--muted); font-size: 15.5px; }
+.card .viz { height: 120px; border-radius: 14px; background: rgba(2,13,31,.6); border: 1px solid var(--line); position: relative; overflow: hidden; display: grid; place-items: center; }
+.card .more { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.card .more svg { width: 15px; height: 15px; transition: transform .2s; }
+.card:hover .more svg { transform: translateX(3px); }
+.flow { display: flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); color: var(--muted); }
+.flow span { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.flow .ar { width: 34px; height: 1px; background: rgba(192,198,207,.3); position: relative; overflow: hidden; padding: 0; border: 0; }
+.flow .ar::after { content: ""; position: absolute; top: -1px; left: -12px; width: 12px; height: 3px; background: var(--accent); border-radius: 2px; animation: dash 2.6s linear infinite; }
+@keyframes dash { to { left: 100%; } }
+.otas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 12px; }
+.otas span { font: 500 11.5px/1 var(--font-text); padding: 7px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); animation: ota 3.6s ease-in-out infinite; }
+.otas span:nth-child(2) { animation-delay: .6s; } .otas span:nth-child(3) { animation-delay: 1.2s; } .otas span:nth-child(4) { animation-delay: 1.8s; } .otas span:nth-child(5) { animation-delay: 2.4s; }
+@keyframes ota { 0%,100% { border-color: var(--line); } 15% { border-color: var(--accent); color: var(--gold-soft); } 35% { border-color: var(--line); } }
+.rent { width: 80%; }
+.rent div { display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); color: var(--muted); margin-bottom: 8px; }
+.rent .track { height: 8px; border-radius: 99px; background: rgba(255,255,255,.06); position: relative; }
+.rent .track i { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--gold-soft)); }
+.rent .ticks { display: flex; justify-content: space-between; margin-top: 8px; }
+.rent .ticks span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* ===== VOSS Stay roles ===== */
+.stay .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.tabs button { font: 500 14.5px/1 var(--font-text); color: var(--muted); background: transparent; border: 1px solid var(--line); padding: 12px 16px; border-radius: 99px; cursor: pointer; min-height: 44px; transition: color .2s, border-color .2s, background .2s; }
+.tabs button:hover { color: var(--ink); border-color: rgba(192,198,207,.35); }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.role-copy { margin-top: 22px; min-height: 104px; color: var(--muted); }
+.role-copy b { color: var(--ink); display: block; font: 500 20px/1.3 var(--font-display); margin-bottom: 6px; }
+.stay .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; align-items: center; }
+.stay .login { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+.stay .login a { color: var(--ink); font-weight: 600; }
+.screen { min-height: 420px; }
+.screen [role="tabpanel"] { padding: 18px; display: grid; gap: 12px; }
+.screen [hidden] { display: none; }
+.form-mock label { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.form-mock .in { padding: 11px 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); font-size: 14px; }
+.form-mock .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 12px; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); }
+.chips span.on { background: rgba(201,161,66,.16); border-color: var(--accent); color: var(--gold-soft); }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 14px; }
+.check-row i { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--muted); flex: none; }
+.check-row.done i { background: var(--ok); border-color: var(--ok); }
+.check-row small { margin-left: auto; font: 400 11px/1 var(--mono); color: var(--muted); }
+.btn-mock { padding: 12px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); text-align: center; font-weight: 600; font-size: 14px; }
+
+/* ===== track record ===== */
+.record .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+.big { white-space: nowrap; font: 400 clamp(72px, 8.4vw, 132px)/.85 var(--font-display); letter-spacing: -.06em; color: var(--gold-soft); margin-top: 26px; }
+.big small { white-space: normal; display: block; font: 400 15px/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-top: 16px; max-width: 26em; }
+.rows { display: grid; gap: 26px; }
+.rowx b { font-weight: 600; font-size: 16px; }
+.rowx .mono { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.scale { position: relative; height: 14px; margin-top: 12px; border-radius: 99px; background: repeating-linear-gradient(90deg, rgba(192,198,207,.1) 0 1px, transparent 1px 10%); border: 1px solid var(--line); }
+.scale i { position: absolute; top: 2px; bottom: 2px; border-radius: 99px; }
+.scale .was { background: rgba(192,198,207,.45); }
+.scale .now { background: linear-gradient(90deg, var(--accent), var(--gold-soft)); box-shadow: 0 0 16px rgba(201,161,66,.5); transform-origin: left; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+.record:not(.in) .scale .now { transform: scaleX(0); }
+.axis { display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); color: var(--muted); padding-top: 6px; }
+.note { margin-top: 22px; font-size: 13.5px; color: var(--muted); max-width: 46em; }
+
+/* ===== portfolio ===== */
+.porto .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+.regions { margin-top: 48px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; }
+.regions::before { content: ""; position: absolute; left: 6%; right: 6%; top: 34px; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,161,66,.6), transparent); }
+.region { position: relative; padding: 70px 18px 20px; border-radius: var(--r-lg); border: 1px solid var(--line); background: rgba(255,255,255,.025); transition: border-color .25s, transform .25s; }
+.region:hover { border-color: rgba(201,161,66,.45); transform: translateY(-2px); }
+.region::before { content: ""; position: absolute; left: 18px; top: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(201,161,66,.15), 0 0 20px rgba(201,161,66,.6); }
+.region b { font: 500 22px/1.1 var(--font-display); letter-spacing: -.02em; }
+.region .n { position: absolute; right: 18px; top: 18px; font: 400 40px/1 var(--font-display); color: var(--gold-soft); letter-spacing: -.04em; }
+.region ul { list-style: none; margin-top: 14px; display: grid; gap: 2px; }
+.region li a { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-decoration: none; transition: color .2s; min-height: 36px; align-items: center; }
+.region li a:hover { color: var(--ink); }
+.region li a::after { content: "↗"; color: var(--accent); font-size: 12px; }
+
+/* ===== close (grain-gradient band) ===== */
+.close { isolation: isolate; overflow: hidden; }
+.close__fx { position: absolute; inset: 0; z-index: -1; }
+.close__fx::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,13,31,.55), rgba(2,13,31,.85)); }
+.close .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: end; }
+.close h2 { font-size: clamp(48px, 6vw, 92px); max-width: 12ch; }
+.contact { display: grid; gap: 14px; padding: 28px; border-radius: var(--r-lg); background: rgba(2,13,31,.7); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+.contact p { font-size: 15px; color: var(--muted); }
+.contact p b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; }
+.contact .btn { width: 100%; }
+.pay { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+footer { border-top: 1px solid var(--line); padding: 48px 0 36px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 2fr; gap: 40px; }
+footer .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+footer .cols div { display: grid; gap: 10px; align-content: start; }
+footer .cols b { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 4px; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; }
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 54px; height: 54px; border-radius: 50%; background: #1F7A45; display: grid; place-items: center; box-shadow: 0 12px 28px -8px rgba(0,0,0,.6); transition: transform .2s; }
+.wa-float:hover { transform: translateY(-3px); }
+
+/* liquid-type sizing hook */
+.mo-lt__type { font-size: clamp(46px, 5.6vw, 84px); }
+
+@media (max-width: 1080px) {
+  .hero .wrap, .hub .wrap, .stay .wrap, .record .wrap, .close .wrap { grid-template-columns: 1fr; }
+  .regions { grid-template-columns: repeat(2, 1fr); } .regions::before { display: none; }
+  .cards3 { grid-template-columns: 1fr; }
+  .app__float { left: 10px; right: auto; bottom: -26px; }
+}
+@media (max-width: 860px) {
+  .nav ul, .nav .btn { display: none; }
+  .nav__menu { display: grid; margin-left: auto; }
+  .nav.open ul { display: flex; position: absolute; top: var(--nav); left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px var(--pad) 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav.open ul a { display: block; padding: 14px 0; font-size: 17px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .app__row { grid-template-columns: 1fr; }
+  .regions { grid-template-columns: 1fr; }
+  footer .wrap { grid-template-columns: 1fr; } footer .cols { grid-template-columns: 1fr 1fr; }
+  .hero .facts { gap: 20px; flex-wrap: wrap; }
+  .btn { width: 100%; }
+  .stay .actions .btn, .hero .actions .btn { width: 100%; }
+  .diagram { aspect-ratio: 1 / 1.05; }
+  .node { font-size: 11.5px; padding: 8px 10px; }
+  .core { width: 96px; height: 96px; } .core img { width: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-enter] .e { opacity: 1; transform: none; }
+  .record:not(.in) .scale .now { transform: none; }
+}
+</style>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav__logo" href="#isi"><img src="voss-logo-silver.png" alt="VOSS Corporation, ke beranda" width="560" height="513"></a>
+    <ul id="menu">
+      <li><a href="#solusi">Solusi</a></li>
+      <li><a href="#kemitraan">Kemitraan</a></li>
+      <li><a href="#voss-stay">VOSS Stay</a></li>
+      <li><a href="#portofolio">Portofolio</a></li>
+      <li><a href="https://stay.vossglobal.id">Masuk</a></li>
+    </ul>
+    <a class="btn btn--gold" href="#kontak">Jadwalkan konsultasi</a>
+    <button class="nav__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h14M3 13h14"/></svg></button>
+  </div>
+</header>
+
+<main id="isi">
+  <!-- HERO: silk-folds ground, liquid-type headline, live VOSS Stay window -->
+  <section class="hero" data-enter aria-labelledby="h1">
+    <div class="hero__fx" data-fx="silk-folds" data-fx-seed="31" data-fx-params='{"calmX":0.25,"calmY":0.5}' data-fx-palette='{"accent":"#2B4C82","surface":"#0E2140"}'></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow e">VOSS Global Propertindo · sejak 2025</p>
+        <div data-moment="liquid-type" class="e"><h1 id="h1" class="mo-lt__type">Penginapan cerdas, owner <em>tenang.</em></h1></div>
+        <p class="lead e">Kami menjalankan guest house, kostel, dan hotel milik Anda, dari front office sampai harga di OTA. Semua tercatat di VOSS Stay dan terpantau dari HP.</p>
+        <div class="actions e">
+          <a class="btn btn--gold" href="#kontak">Jadwalkan konsultasi <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--line" href="#voss-stay">Lihat VOSS Stay</a>
+        </div>
+        <div class="facts e">
+          <div><b data-count="18">18</b><span>properti dikelola</span></div>
+          <div><b data-count="500" data-suffix="+">500+</b><span>kamar aktif</span></div>
+          <div><b>5</b><span>wilayah</span></div>
+        </div>
+      </div>
+
+      <div class="hero__app e">
+        <div class="app" role="img" aria-label="Contoh tampilan dashboard owner VOSS Stay: pendapatan Rp48,4 juta, okupansi 78 persen, 14 dari 17 kamar terisi">
+          <div class="app__bar"><img src="voss-logo-silver.png" alt="" width="560" height="513"><div><b>VOSS Stay</b><small>Dashboard owner · bulan ini</small></div><span class="app__sample">Contoh tampilan</span><span class="app__live">LIVE</span></div>
+          <div class="app__body">
+            <div class="kpis">
+              <div class="kpi kpi--hot"><small>Pendapatan kamar</small><b>Rp48,4 jt</b><i>diterima Rp46,2 jt</i></div>
+              <div class="kpi"><small>Okupansi</small><b>78%</b><i>323 room-night</i></div>
+              <div class="kpi"><small>Kamar terisi</small><b id="occ">14/17</b><i>hari ini</i></div>
+              <div class="kpi"><small>ADR</small><b>Rp150 rb</b><i>per malam</i></div>
+            </div>
+            <div class="app__row">
+              <div class="panel"><h4><span>Status kamar</span><span>17</span></h4>
+                <div class="rooms" id="rooms"></div>
+                <div class="legend"><span><i style="background:#7FA2D6"></i>OC</span><span><i style="background:var(--ok)"></i>VC</span><span><i style="background:var(--warn)"></i>VD</span><span><i style="background:#5A6273"></i>OOO</span></div>
+              </div>
+              <div class="panel"><h4><span>Pendapatan harian</span><span>7 hari</span></h4>
+                <div class="bars"><span style="height:48%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:74%"></span><span style="height:66%"></span><span style="height:88%"></span><span style="height:80%"></span></div>
+                <div class="feed">
+                  <div><span class="wa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Nota terkirim · Kamar 812<small>QRIS</small></div>
+                  <div><span class="wa" style="background:#13284B"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D9AE" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></span>Kamar 807 siap dijual<small>HK</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__float"><i>Rp</i><div><b>Kamar 806 · Transfer</b>Rp1,5 jt masuk rekening bersama</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUB: one door, six services -->
+  <section class="hub" id="solusi" aria-labelledby="solusi-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Solusi VOSS</p>
+        <h2 id="solusi-h">Satu pintu untuk setiap <em>kebutuhan</em> penginapan</h2>
+        <p class="sub">Mulai dari yang paling sederhana, lalu naik kelas ketika Anda siap.</p>
+        <nav class="hub__list" aria-label="Layanan VOSS">
+          <a href="https://vossglobal.id/layanan.html#template"><span class="mono">01</span><b>Template &amp; SOP<small>Buku tamu, SOP front office dan housekeeping</small></b><em>Rp49.999</em></a>
+          <a href="#voss-stay"><span class="mono">02</span><b>VOSS Stay<small>Check-in digital, nota WhatsApp, rekap di HP</small></b><em>Rp1,5 jt/bln</em></a>
+          <a href="https://vossglobal.id/layanan.html#pendampingan"><span class="mono">03</span><b>Tim VOSS di lokasi<small>Rekrutmen, pelatihan, persiapan operasional</small></b><em>Rp1,5 jt/posisi</em></a>
+        </nav>
+      </div>
+      <div class="diagram" aria-hidden="true">
+        <svg viewBox="0 0 600 540" preserveAspectRatio="none">
+          <path class="wire" d="M300 270 L110 90"/><path class="wire" d="M300 270 L490 90"/><path class="wire" d="M300 270 L80 270"/>
+          <path class="wire" d="M300 270 L520 270"/><path class="wire" d="M300 270 L110 450"/><path class="wire" d="M300 270 L490 450"/>
+          <path class="pulse" d="M300 270 L110 90"/><path class="pulse" style="animation-delay:-.5s" d="M300 270 L490 90"/><path class="pulse" style="animation-delay:-1s" d="M300 270 L80 270"/>
+          <path class="pulse" style="animation-delay:-1.5s" d="M300 270 L520 270"/><path class="pulse" style="animation-delay:-2s" d="M300 270 L110 450"/><path class="pulse" style="animation-delay:-2.5s" d="M300 270 L490 450"/>
+        </svg>
+        <div class="core"><img src="voss-logo-silver.png" alt="" width="560" height="513"></div>
+        <span class="node" style="left:18%;top:16%">Template &amp; SOP<small>SEKALI BELI</small></span>
+        <span class="node" style="left:82%;top:16%">VOSS Stay<small>LANGGANAN</small></span>
+        <span class="node" style="left:14%;top:50%">Pendampingan<small>TIM DI LOKASI</small></span>
+        <span class="node" style="left:86%;top:50%">Management Agreement<small>MA / SOB</small></span>
+        <span class="node" style="left:18%;top:84%">Sewa Properti<small>LEASING</small></span>
+        <span class="node" style="left:82%;top:84%">Channel Manager<small>OTA</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIP: three models, each with a small live diagram -->
+  <section id="kemitraan" aria-labelledby="mitra-h">
+    <div class="wrap">
+      <p class="eyebrow">Kemitraan pengelolaan</p>
+      <h2 id="mitra-h">Tiga cara bermitra, <em>satu standar</em> pengelolaan</h2>
+      <p class="sub">Skema dan durasi kerja sama dibicarakan bersama setelah survei properti.</p>
+      <div class="cards3">
+        <a class="card" href="https://vossglobal.id/management-agreement.html">
+          <span class="mono">01 · MA / SOB</span>
+          <div class="viz"><div class="flow"><span>Tamu</span><i class="ar"></i><span>Rekening bersama</span><i class="ar"></i><span>Owner</span></div></div>
+          <h3>Management Agreement</h3>
+          <p>Anda tetap pemilik usaha. Tim VOSS menjalankan operasional harian, dengan rekening bersama dan laporan setiap bulan.</p>
+          <span class="more">Pelajari skema MA <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+        <a class="card" href="https://vossglobal.id/sewa-properti.html">
+          <span class="mono">02 · LEASING</span>
+          <div class="viz"><div class="rent"><div><span>Nilai sewa</span><span>sesuai kontrak</span></div><div class="track"><i></i></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+          <h3>Sewa Properti</h3>
+          <p>VOSS menyewa dan menjalankan penginapan Anda, sementara Anda menerima nilai sewa yang pasti.</p>
+          <span class="more">Pelajari skema sewa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+        <a class="card" href="https://vossglobal.id/channel-manager.html">
+          <span class="mono">03 · CHANNEL MANAGER</span>
+          <div class="viz"><div class="otas"><span>Traveloka</span><span>tiket.com</span><span>Agoda</span><span>Booking.com</span><span>Airbnb</span></div></div>
+          <h3>Channel Manager</h3>
+          <p>Anda tetap mengelola sendiri. VOSS menata harga dan ketersediaan kamar di semua OTA.</p>
+          <span class="more">Pelajari Channel Manager <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOSS STAY: one data set, a view per role (clickable tabs, never timed) -->
+  <section class="stay" id="voss-stay" aria-labelledby="stay-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">VOSS Stay</p>
+        <h2 id="stay-h">Satu data, setiap peran punya <em>layarnya</em> sendiri</h2>
+        <div class="tabs" role="tablist" aria-label="Peran di VOSS Stay">
+          <button role="tab" id="t-fo" aria-controls="p-fo" aria-selected="true">Front office</button>
+          <button role="tab" id="t-hk" aria-controls="p-hk" aria-selected="false" tabindex="-1">Housekeeping</button>
+          <button role="tab" id="t-ow" aria-controls="p-ow" aria-selected="false" tabindex="-1">Owner</button>
+        </div>
+        <p class="role-copy" id="role-copy"><b>Check-in dari tablet dalam satu menit.</b>Pilih sumber booking, nota langsung terkirim ke WhatsApp tamu, status kamar ikut berubah.</p>
+        <div class="actions">
+          <a class="btn btn--gold" href="#kontak">Minta demo gratis</a>
+          <a class="link" href="https://vossglobal.id/voss-stay.html">Lihat fitur dan paket</a>
+        </div>
+        <p class="login">Sudah berlangganan? <a href="https://stay.vossglobal.id">Masuk ke VOSS Stay</a></p>
+      </div>
+      <div class="app screen">
+        <div class="app__bar"><img src="voss-logo-silver.png" alt="" width="560" height="513"><div><b>VOSS Stay</b><small id="screen-title">Form check-in</small></div><span class="app__sample">Contoh tampilan</span></div>
+        <div role="tabpanel" id="p-fo" aria-labelledby="t-fo" class="form-mock">
+          <div class="grid2"><label>Nama tamu<span class="in">Andi Pratama</span></label><label>Nomor WhatsApp<span class="in mono">0812 •••• 4471</span></label></div>
+          <div class="grid2"><label>Kamar<span class="in">812 · Deluxe</span></label><label>Malam<span class="in mono">2</span></label></div>
+          <label>Sumber booking</label>
+          <div class="chips"><span>Walk-in</span><span class="on">Traveloka</span><span>tiket.com</span><span>Agoda</span><span>Booking.com</span></div>
+          <div class="grid2"><label>Pembayaran<span class="in">QRIS</span></label><label>Potongan OTA<span class="in mono">otomatis</span></label></div>
+          <div class="btn-mock">Simpan &amp; kirim nota WhatsApp</div>
+        </div>
+        <div role="tabpanel" id="p-hk" aria-labelledby="t-hk" hidden>
+          <div class="check-row done"><i></i>Kamar 807 · ganti linen<small>08.40</small></div>
+          <div class="check-row done"><i></i>Kamar 807 · amenities lengkap<small>08.46</small></div>
+          <div class="check-row"><i></i>Kamar 809 · kamar mandi<small>antre</small></div>
+          <div class="check-row"><i></i>Kamar 811 · cek AC<small>antre</small></div>
+          <div class="check-row"><i></i>Laundry shift pagi<small>12 kg</small></div>
+          <div class="btn-mock">Kamar 807 siap dijual</div>
+        </div>
+        <div role="tabpanel" id="p-ow" aria-labelledby="t-ow" hidden>
+          <div class="kpis"><div class="kpi kpi--hot"><small>Pendapatan</small><b>Rp48,4 jt</b></div><div class="kpi"><small>Okupansi</small><b>78%</b></div><div class="kpi"><small>Terisi</small><b>14/17</b></div><div class="kpi"><small>ADR</small><b>Rp150 rb</b></div></div>
+          <div class="panel"><h4><span>Pendapatan harian</span><span>bulan ini</span></h4><div class="bars" style="height:120px"><span style="height:40%"></span><span style="height:52%"></span><span style="height:48%"></span><span style="height:66%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:64%"></span><span style="height:80%"></span><span style="height:76%"></span><span style="height:92%"></span></div></div>
+          <div class="check-row done"><i></i>Laporan bulanan PDF siap diunduh<small>owner</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK RECORD -->
+  <section class="record" id="rekam-jejak" aria-labelledby="rek-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Rekam jejak · Samarinda</p>
+        <h2 id="rek-h">Okupansi naik setelah <em>dikelola</em> VOSS</h2>
+        <p class="big">+20–28<small>poin okupansi di empat properti Samarinda, lewat standardisasi SOP, harga berdasarkan permintaan, integrasi sistem, dan pemasaran digital.</small></p>
+      </div>
+      <div>
+        <div class="rows">
+          <div class="rowx"><b>GoodSleep near Samarinda Central Plaza</b><span class="mono">45–50% → 70–80% · 4–6 bulan</span><div class="scale"><i class="was" style="left:45%;width:5%"></i><i class="now" style="left:70%;width:10%"></i></div></div>
+          <div class="rowx"><b>GoodSleep near GOR Kadrie Oening</b><span class="mono">45–55% → 65–75%</span><div class="scale"><i class="was" style="left:45%;width:10%"></i><i class="now" style="left:65%;width:10%"></i></div></div>
+          <div class="rowx"><b>RedDoorz near Big Mall Samarinda</b><span class="mono">40–50% → 65–75%</span><div class="scale"><i class="was" style="left:40%;width:10%"></i><i class="now" style="left:65%;width:10%"></i></div></div>
+          <div class="rowx"><b>RedDoorz near Big Mall Samarinda 2</b><span class="mono">50–60% → 75–85%</span><div class="scale"><i class="was" style="left:50%;width:10%"></i><i class="now" style="left:75%;width:10%"></i></div></div>
+          <div class="axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        </div>
+        <p class="note">Abu-abu: sebelum. Emas: setelah dikelola VOSS. Sumber: data internal VOSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO: five regions on one line -->
+  <section class="porto" id="portofolio" aria-labelledby="porto-h">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">Portofolio</p><h2 id="porto-h">18 penginapan, <em>lima</em> wilayah</h2></div>
+        <p class="sub" style="max-width:26em">Ketuk nama properti untuk membuka lokasinya di Google Maps.</p>
+      </div>
+      <div class="regions">
+        <div class="region"><span class="n">5</span><b>Samarinda</b><ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%20Samarinda%20Central%20Plaza%20Samarinda">GoodSleep Central Plaza</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%20at%20Bigmall%20Samarinda">GoodSleep at Bigmall</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=RedDoorz%20near%20Big%20Mall%20Samarinda">RedDoorz near Big Mall</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=PM%20Noor%20Guest%20House%20Samarinda">PM Noor Guest House</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Alam%20Segar%20Co%20Living%20Ascend%20Samarinda">Alam Segar Co Living</a></li></ul></div>
+        <div class="region"><span class="n">6</span><b>Balikpapan</b><ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Graha%20Taman%20Bekapai%20Balikpapan%20by%20Ascend">Graha Taman Bekapai</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus%20House%20Balikpapan">Lotus House</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hemra%20Hotel%20Balikpapan">Hemra Hotel</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%20Klandasan%20Balikpapan">GoodSleep Klandasan</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%20near%20E-Walk%20Balikpapan">GoodSleep near E-Walk</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%203%20by%20Voss%20Ascend%20Balikpapan">GoodSleep 3</a></li></ul></div>
+        <div class="region"><span class="n">5</span><b>Jakarta &amp; Bogor</b><ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Arcadia%20Residence%20Mangga%20Besar">Arcadia Residence</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Arcadia%20Rooms%20Jakarta">Arcadia Rooms</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sunter%20Living%20House%20Haven">Sunter Living House</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Country%20Resort%20Bogor%20Vayra">Country Resort Vayra</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Residence%20at%20Pulogadung%20by%20Voss">Residence Pulogadung</a></li></ul></div>
+        <div class="region"><span class="n">1</span><b>Tarakan</b><ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Urbanview%20Mentari%20Kostel%20Tarakan">Urbanview Mentari Kostel</a></li></ul></div>
+        <div class="region"><span class="n">1</span><b>Tana Tidung</b><ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Acacia%20Tana%20Tidung">Hotel Acacia</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE: grain-gradient band -->
+  <section class="close" id="kontak" aria-labelledby="close-h">
+    <div class="close__fx" data-fx="grain-gradient" data-fx-seed="12" data-fx-palette='{"accent":"#B8912F","surface":"#13284B"}'></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Konsultasi</p>
+        <h2 id="close-h">Ceritakan penginapan <em>Anda.</em></h2>
+        <p class="sub">Kirim kota dan jumlah kamar. Tim VOSS membalas untuk diskusi awal dan membantu memilih langkah yang paling sesuai.</p>
+      </div>
+      <div class="contact">
+        <a class="btn btn--gold" href="https://wa.me/6285117806969?text=Halo%20VOSS%2C%20saya%20ingin%20konsultasi%20tentang%20penginapan%20saya.">Chat WhatsApp 0851-1780-6969</a>
+        <a class="btn btn--line" href="mailto:info@vossglobal.id">Kirim email ke info@vossglobal.id</a>
+        <p><b>Kantor</b>Panin Tower Lt. 8, Grand Sudirman, Jl. Jenderal Sudirman No. 7, Balikpapan 76113</p>
+        <p class="pay">Pembayaran resmi hanya ke rekening atas nama PT VOSS Global Propertindo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">PT VOSS Global Propertindo</b><br>One gateway for smarter hospitality.</div>
+    <nav class="cols" aria-label="Tautan bawah">
+      <div><b>Layanan</b><a href="https://vossglobal.id/layanan.html#template">Template &amp; SOP</a><a href="https://vossglobal.id/voss-stay.html">VOSS Stay</a><a href="https://vossglobal.id/layanan.html#pendampingan">Pendampingan</a></div>
+      <div><b>Kemitraan</b><a href="https://vossglobal.id/management-agreement.html">Management Agreement</a><a href="https://vossglobal.id/sewa-properti.html">Sewa Properti</a><a href="https://vossglobal.id/channel-manager.html">Channel Manager</a></div>
+      <div><b>Info</b><a href="https://vossglobal.id/kebijakan-privasi.html">Kebijakan Privasi</a><a href="https://vossglobal.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="https://stay.vossglobal.id">Masuk VOSS Stay</a></div>
+    </nav>
+    <div class="legal"><span>© 2026 PT VOSS Global Propertindo</span><span>Konsep A · Command Center</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/6285117806969?text=Halo%20VOSS%2C%20saya%20ingin%20konsultasi%20tentang%20penginapan%20saya." aria-label="Chat WhatsApp VOSS"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script type="module">
+  import fx from './assets/effects/fx.js';
+  fx.mountAll(document, { bg: '#020D1F', surface: '#0B1A33', ink: '#F3F5F8', muted: '#A9B3C4', accent: '#C9A142', accentInk: '#020D1F' });
+</script>
+<script type="module" src="assets/moments/moments.js"></script>
+<script>
+  // menu HP
+  (() => {
+    const nav = document.querySelector('.nav'), b = nav.querySelector('.nav__menu');
+    const set = (o) => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Tutup menu' : 'Buka menu'); };
+    b.addEventListener('click', () => set(!nav.classList.contains('open')));
+    nav.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  })();
+
+  // status kamar: 17 kamar, satu kamar berganti status tiap 2,8 detik (contoh tampilan)
+  (() => {
+    const el = document.getElementById('rooms'); if (!el) return;
+    const st = ['oc','oc','vc','oc','oc','vd','oc','oc','oc','vc','oc','oc','ooo','oc','oc','vd','oc'];
+    st.forEach((s, i) => { const d = document.createElement('span'); d.className = 'room'; d.dataset.s = s; d.textContent = 801 + i; el.appendChild(d); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cycle = { vd: 'vc', vc: 'oc', oc: 'vd' }; let i = 5;
+    setInterval(() => {
+      const rooms = [...el.children].filter((r) => r.dataset.s !== 'ooo'); const r = rooms[i++ % rooms.length];
+      r.dataset.s = cycle[r.dataset.s]; r.classList.add('flip'); setTimeout(() => r.classList.remove('flip'), 400);
+      document.getElementById('occ').textContent = el.querySelectorAll('[data-s="oc"]').length + '/17';
+    }, 2800);
+  })();
+
+  // tab peran (diklik, tidak berganti sendiri)
+  (() => {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const copy = {
+      't-fo': ['Form check-in', '<b>Check-in dari tablet dalam satu menit.</b>Pilih sumber booking, nota langsung terkirim ke WhatsApp tamu, status kamar ikut berubah.'],
+      't-hk': ['Tugas housekeeping', '<b>Daftar kamar yang perlu disiapkan.</b>Checklist kebersihan, laundry, dan laporan akhir shift; kamar yang selesai langsung siap dijual.'],
+      't-ow': ['Dashboard owner', '<b>Pendapatan dan okupansi di HP Anda.</b>Uang yang diterima, kamar terisi, dan laporan bulanan siap tanpa menunggu.'] };
+    const pick = (t) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      document.getElementById('screen-title').textContent = copy[t.id][0]; document.getElementById('role-copy').innerHTML = copy[t.id][1];
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n); } });
+    });
+  })();
+
+  // angka naik sekali + batang okupansi tumbuh saat terlihat
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rec = document.querySelector('.record');
+    if (reduce || !('IntersectionObserver' in window)) { rec.classList.add('in'); return; }
+    new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { rec.classList.add('in'); io.disconnect(); } }), { threshold: .3 }).observe(rec);
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const to = +el.dataset.count, suf = el.dataset.suffix || ''; const t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  })();
+</script>
+</body>
+</html>
