@@ -11,7 +11,7 @@
 <meta property="og:title" content="VOSS Global Propertindo">
 <meta property="og:description" content="Apa pun masalah di penginapan Anda, VOSS punya solusinya.">
 <meta property="og:image" content="https://vossglobal.id/share.jpg">
-<!-- Sampel v3 (lanjutan v2): menu HP, meta SEO/OG, label "Contoh tampilan", rekam jejak okupansi Samarinda, logo resmi di footer.
+<!-- Sampel v3 (lanjutan v2): foto bangunan asli (CC0 Wikimedia Commons + foto Urbanview milik VOSS), logo navy transparan di latar terang dan logo silver asli di latar gelap, menu HP, meta SEO/OG, label "Contoh tampilan", rekam jejak okupansi Samarinda, logo resmi di footer.
      Sampel v2: lebih hangat dan luwes. Ilustrasi SVG digambar khusus untuk halaman ini (bebas hak cipta),
      palet brand VOSS (navy, silver, emas) ditambah krem hangat. Bukan pengganti index.html. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,9 +49,9 @@
 
   /* nav */
   .nav { position: sticky; top: 0; z-index: 20; background: rgba(246,241,231,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .nav .wrap { display: flex; align-items: center; gap: 36px; height: 76px; }
+  .nav .wrap { display: flex; align-items: center; gap: 36px; height: 84px; }
   .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 26px; letter-spacing: .1em; }
-  .logo img { width: 38px; height: 38px; border-radius: 10px; }
+  .logo img { width: auto; height: 64px; }
   .nav ul { display: flex; gap: 28px; list-style: none; margin-left: auto; }
   .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted); padding: 10px 0; transition: color .2s; }
   .nav ul a:hover { color: var(--ink); }
@@ -68,7 +68,10 @@
   .lead { font-size: 19px; color: var(--muted); max-width: 30em; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
   .art { position: relative; }
-  .art__frame { border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(11,26,51,.55); }
+  .art__frame { border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(11,26,51,.55); aspect-ratio: 600 / 560; background: var(--navy); position: relative; }
+  .art__frame img { width: 100%; height: 100%; object-fit: cover; }
+  .art__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,13,31,0) 55%, rgba(2,13,31,.35)); pointer-events: none; }
+  .photo-credit { position: absolute; right: 14px; bottom: 12px; z-index: 1; font-size: 11px; color: rgba(255,255,255,.75); }
   .float { position: absolute; background: var(--paper); border-radius: var(--r-sm); padding: 14px 18px; box-shadow: 0 20px 40px -20px rgba(11,26,51,.45); font-size: 14px; animation: bob 6s ease-in-out infinite; }
   .float strong { display: block; font-family: var(--serif); font-size: 30px; line-height: 1; font-weight: 600; font-variant-numeric: lining-nums; }
   .float span { color: var(--muted); }
@@ -95,9 +98,10 @@
   .bento { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 20px; margin-top: 48px; }
   .tile { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; text-decoration: none; }
   .tile:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -30px rgba(11,26,51,.35); }
-  .tile:hover .tile__art svg { transform: scale(1.03); }
-  .tile__art { overflow: hidden; }
-  .tile__art svg { width: 100%; height: auto; transition: transform .5s ease; }
+  .tile:hover .tile__art img { transform: scale(1.04); }
+  .tile__art { overflow: hidden; background: var(--sand); }
+  .tile__art img { width: 100%; height: 100%; max-height: none; object-fit: cover; transition: transform .6s ease; }
+  .tile--big .tile__art { aspect-ratio: 560 / 360; }
   .tile__body { padding: 28px 30px 30px; }
   .tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--gold-ink); background: var(--gold-soft); padding: 4px 12px; border-radius: 999px; }
   .tile h3 { font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1.1; margin: 14px 0 10px; }
@@ -105,7 +109,7 @@
   .tile .go { margin-top: 18px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
   .tile--big { grid-row: span 2; }
   .tile--row { flex-direction: row; align-items: stretch; }
-  .tile--row .tile__art { flex: 0 0 42%; background: var(--sand); display: grid; place-items: center; }
+  .tile--row .tile__art { flex: 0 0 42%; align-self: stretch; min-height: 200px; }
   .tile--row .tile__body { align-self: center; }
 
   /* VOSS Stay */
@@ -169,6 +173,7 @@
   .device figcaption::before { content: ""; width: 18px; height: 1px; background: var(--gold); }
 
   /* occupancy track record */
+  .track__photo { display: block; width: calc(100% + 72px); max-width: none; margin: -40px -36px 28px; aspect-ratio: 1280 / 520; height: auto; object-fit: cover; }
   .track { background: var(--navy); color: #fff; border-radius: 28px; padding: 40px 36px 32px; position: relative; overflow: hidden; }
   .track::before { content: ""; position: absolute; right: -70px; bottom: -110px; width: 200px; height: 200px; border-left: 1px solid rgba(184,145,47,.35); border-top: 1px solid rgba(184,145,47,.35); transform: rotate(45deg); pointer-events: none; }
   .track__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; position: relative; }
@@ -204,12 +209,12 @@
   @media (max-width: 900px) {
     body { font-size: 16px; }
     .nav .wrap { gap: 12px; }
-    .nav ul { display: none; position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; gap: 0; padding: 8px 24px 20px; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(11,26,51,.35); }
+    .nav ul { display: none; position: absolute; left: 0; right: 0; top: 84px; flex-direction: column; gap: 0; padding: 8px 24px 20px; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(11,26,51,.35); }
     .nav.open ul { display: flex; }
     .nav ul a { display: block; padding: 14px 0; font-size: 17px; color: var(--ink); border-bottom: 1px solid var(--line); }
     .nav .btn { margin-left: auto; min-height: 44px; padding: 0 18px; font-size: 15px; }
     .menu-btn { display: grid; }
-    .track { padding: 32px 22px 26px; } .track__head { flex-direction: column; align-items: flex-start; } .track__big { text-align: left; font-size: 54px; }
+    .track { padding: 32px 22px 26px; } .track__photo { width: calc(100% + 44px); margin: -32px -22px 24px; } .track__head { flex-direction: column; align-items: flex-start; } .track__big { text-align: left; font-size: 54px; }
     .hero { padding: 40px 0 72px; } .hero .wrap, .bento, .stay, .places, .plans { grid-template-columns: 1fr; }
     .hero::before { width: 380px; height: 380px; right: -160px; top: -120px; }
     .float--a { left: 12px; bottom: -20px; } .float--b { right: 12px; top: -18px; }
@@ -217,7 +222,7 @@
     .numbers div:nth-child(3) { border-left: 0; } .numbers div:nth-child(n+3) { border-top: 1px solid rgba(192,198,207,.16); }
     .numbers dd { font-size: 42px; }
     section.block { padding: 72px 0; }
-    .tile--big { grid-row: auto; } .tile--row { flex-direction: column; }
+    .tile--big { grid-row: auto; } .tile--row { flex-direction: column; } .tile--row .tile__art { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
     .stay { padding: 44px 24px; border-radius: 24px; }
     .steps { grid-template-columns: 1fr 1fr; } .step:nth-child(even) { margin-top: 24px; }
   }
@@ -227,7 +232,7 @@
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="VOSS Global Propertindo, ke atas"><img src="voss-mark.png" alt="" width="38" height="38">VOSS</a>
+    <a class="logo" href="#top"><img src="voss-logo-navy.png" alt="VOSS Corporation" width="560" height="513"></a>
     <ul id="menu">
       <li><a href="#kemitraan">Kemitraan</a></li>
       <li><a href="#voss-stay">VOSS Stay</a></li>
@@ -257,40 +262,8 @@
 
       <div class="art">
         <div class="art__frame">
-          <!-- ilustrasi: penginapan butik di malam hari, digambar khusus (bebas hak cipta) -->
-          <svg viewBox="0 0 600 560" role="img" aria-label="Ilustrasi penginapan butik tiga lantai di malam hari dengan jendela menyala">
-            <rect width="600" height="560" fill="#0B1A33"/>
-            <circle cx="470" cy="110" r="46" fill="#E9D9AE"/>
-            <circle cx="452" cy="98" r="46" fill="#0B1A33"/>
-            <g fill="#C0C6CF" opacity=".7"><circle cx="90" cy="70" r="2"/><circle cx="180" cy="120" r="1.5"/><circle cx="300" cy="60" r="2"/><circle cx="380" cy="160" r="1.5"/><circle cx="540" cy="200" r="2"/><circle cx="60" cy="190" r="1.5"/><circle cx="250" cy="170" r="1.2"/></g>
-            <g stroke="#B8912F" stroke-width="1.5" fill="none" opacity=".45"><path d="M20 40 L120 220 L220 40"/><path d="M380 300 L470 460 L560 300"/></g>
-            <rect x="0" y="470" width="600" height="90" fill="#13233F"/>
-            <rect x="0" y="468" width="600" height="4" fill="#B8912F" opacity=".6"/>
-            <!-- building -->
-            <rect x="140" y="190" width="320" height="282" fill="#F6F1E7"/>
-            <rect x="126" y="176" width="348" height="18" rx="4" fill="#B8912F"/>
-            <rect x="200" y="150" width="200" height="30" fill="#EDE4D3"/>
-            <rect x="190" y="144" width="220" height="10" rx="3" fill="#B8912F"/>
-            <g>
-              <rect x="170" y="220" width="52" height="62" rx="6" fill="#F2C46D"/><rect x="242" y="220" width="52" height="62" rx="6" fill="#1C2B47"/>
-              <rect x="306" y="220" width="52" height="62" rx="6" fill="#F2C46D"/><rect x="378" y="220" width="52" height="62" rx="6" fill="#F2C46D"/>
-              <rect x="170" y="306" width="52" height="62" rx="6" fill="#1C2B47"/><rect x="242" y="306" width="52" height="62" rx="6" fill="#F2C46D"/>
-              <rect x="306" y="306" width="52" height="62" rx="6" fill="#F2C46D"/><rect x="378" y="306" width="52" height="62" rx="6" fill="#1C2B47"/>
-            </g>
-            <g stroke="#EDE4D3" stroke-width="3"><path d="M196 220v62M170 251h52M268 306v62M242 337h52M332 220v62M306 251h52M404 220v62M378 251h52M332 306v62M306 337h52"/></g>
-            <g fill="#D9CDB4"><rect x="164" y="282" width="64" height="6" rx="3"/><rect x="236" y="282" width="64" height="6" rx="3"/><rect x="300" y="282" width="64" height="6" rx="3"/><rect x="372" y="282" width="64" height="6" rx="3"/><rect x="164" y="368" width="64" height="6" rx="3"/><rect x="236" y="368" width="64" height="6" rx="3"/><rect x="300" y="368" width="64" height="6" rx="3"/><rect x="372" y="368" width="64" height="6" rx="3"/></g>
-            <!-- entrance -->
-            <path d="M262 472 V420 a38 38 0 0 1 76 0 V472 Z" fill="#F2C46D"/>
-            <path d="M300 472 V384" stroke="#E0A94A" stroke-width="2"/>
-            <path d="M236 404 h128 l-14 -18 h-100 Z" fill="#0B1A33"/>
-            <path d="M236 404 h128" stroke="#B8912F" stroke-width="3"/>
-            <rect x="268" y="392" width="64" height="0" />
-            <!-- plants -->
-            <g fill="#3E6B5A"><path d="M120 472 C 96 420, 112 380, 128 360 C 132 400, 140 430, 134 472Z"/><path d="M100 472 C 70 440, 72 410, 84 392 C 98 420, 112 446, 112 472Z"/><path d="M480 472 C 470 430, 482 396, 500 378 C 506 416, 504 446, 494 472Z"/><path d="M506 472 C 512 444, 528 420, 546 410 C 542 440, 530 460, 520 472Z"/></g>
-            <g fill="#2F5446"><path d="M138 472 C 150 440, 160 420, 176 410 C 172 440, 160 460, 150 472Z"/><path d="M470 472 C 456 446, 444 430, 430 424 C 436 448, 450 464, 460 472Z"/></g>
-            <!-- path light -->
-            <path d="M262 472 L 230 560 L 370 560 L 338 472 Z" fill="#F2C46D" opacity=".18"/>
-          </svg>
+          <!-- foto: Modern apartment building (Unsplash).jpg, Wikimedia Commons, CC0 -->
+          <img src="assets/foto/gedung-modern.jpg" alt="Fasad gedung hunian modern dengan balkon bertingkat" width="913" height="853" fetchpriority="high">
         </div>
         <div class="float float--a"><strong>500+</strong><span>kamar aktif dikelola</span></div>
         <div class="float float--b"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A6A1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><strong style="font-size:22px">5 wilayah</strong><span>Kalimantan &amp; Jabodetabek</span></div></div>
@@ -319,28 +292,7 @@
         <a class="tile tile--big" href="management-agreement.html">
           <div class="tile__art">
             <!-- ilustrasi: kamar tamu yang rapi -->
-            <svg viewBox="0 0 560 360" role="img" aria-label="Ilustrasi kamar tamu yang rapi dengan tempat tidur, lampu, dan jendela">
-              <rect width="560" height="360" fill="#EDE4D3"/>
-              <rect x="0" y="270" width="560" height="90" fill="#D9CDB4"/>
-              <rect x="330" y="50" width="170" height="140" rx="10" fill="#0B1A33"/>
-              <circle cx="455" cy="92" r="16" fill="#E9D9AE"/>
-              <path d="M330 160 L380 120 L420 150 L460 118 L500 150 V190 H330 Z" fill="#1C2B47"/>
-              <path d="M415 50 V190 M330 120 H500" stroke="#F6F1E7" stroke-width="5"/>
-              <rect x="322" y="186" width="186" height="10" rx="5" fill="#C9B994"/>
-              <path d="M80 70 h40 v20 h-40z" fill="#B8912F"/>
-              <rect x="70" y="150" width="300" height="70" rx="14" fill="#0B1A33"/>
-              <rect x="60" y="200" width="320" height="64" rx="12" fill="#F6F1E7"/>
-              <path d="M60 230 h320 v34 a12 12 0 0 1 -12 12 H72 a12 12 0 0 1 -12 -12z" fill="#1C2B47"/>
-              <path d="M60 244 h320" stroke="#B8912F" stroke-width="4"/>
-              <rect x="92" y="176" width="92" height="36" rx="14" fill="#FFFDF8"/>
-              <rect x="196" y="176" width="92" height="36" rx="14" fill="#FFFDF8"/>
-              <rect x="70" y="276" width="10" height="24" fill="#0B1A33"/><rect x="360" y="276" width="10" height="24" fill="#0B1A33"/>
-              <rect x="408" y="222" width="70" height="56" rx="6" fill="#B8912F"/>
-              <rect x="436" y="186" width="6" height="36" fill="#0B1A33"/>
-              <path d="M418 186 h42 l-8 -30 h-26z" fill="#F2C46D"/>
-              <g fill="#3E6B5A"><path d="M512 270 c-10 -30 -4 -56 10 -70 c6 30 2 50 -2 70z"/><path d="M526 270 c4 -26 16 -42 30 -48 c-4 26 -14 40 -22 48z"/></g>
-              <rect x="504" y="262" width="34" height="30" rx="6" fill="#0B1A33"/>
-            </svg>
+            <img src="assets/foto/kamar-hotel.jpg" alt="Kamar hotel dengan dua tempat tidur berseprai putih" width="960" height="617" loading="lazy">
           </div>
           <div class="tile__body">
             <span class="tag">MA / SOB</span>
@@ -353,13 +305,7 @@
         <a class="tile tile--row" href="sewa-properti.html">
           <div class="tile__art">
             <!-- ilustrasi: kunci dan kontrak sewa -->
-            <svg viewBox="0 0 240 200" role="img" aria-label="Ilustrasi kunci di atas dokumen kontrak sewa">
-              <rect x="56" y="30" width="120" height="150" rx="10" fill="#FFFDF8"/>
-              <g fill="#D9CDB4"><rect x="74" y="54" width="70" height="8" rx="4"/><rect x="74" y="74" width="84" height="6" rx="3"/><rect x="74" y="88" width="84" height="6" rx="3"/><rect x="74" y="102" width="60" height="6" rx="3"/></g>
-              <path d="M78 148 c10 -14 18 6 28 -6 s14 4 22 -4" stroke="#0B1A33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <circle cx="168" cy="118" r="24" fill="none" stroke="#B8912F" stroke-width="10"/>
-              <path d="M150 134 L104 180 M118 166 l10 10 M128 156 l10 10" stroke="#B8912F" stroke-width="10" stroke-linecap="round"/>
-            </svg>
+            <img src="assets/foto/hotel-padang.jpg" alt="Gedung hotel bertingkat di Padang, Sumatera Barat" width="850" height="580" loading="lazy">
           </div>
           <div class="tile__body">
             <span class="tag">Leasing</span>
@@ -371,16 +317,7 @@
         <a class="tile tile--row" href="channel-manager.html">
           <div class="tile__art">
             <!-- ilustrasi: ponsel dengan harga kamar di kanal online -->
-            <svg viewBox="0 0 240 200" role="img" aria-label="Ilustrasi ponsel yang menampilkan daftar kanal penjualan online dan harga kamar">
-              <rect x="74" y="18" width="92" height="168" rx="16" fill="#0B1A33"/>
-              <rect x="82" y="32" width="76" height="140" rx="8" fill="#FFFDF8"/>
-              <g><rect x="90" y="44" width="60" height="26" rx="6" fill="#EDE4D3"/><rect x="90" y="78" width="60" height="26" rx="6" fill="#EDE4D3"/><rect x="90" y="112" width="60" height="26" rx="6" fill="#EDE4D3"/></g>
-              <g fill="#0B1A33"><circle cx="100" cy="57" r="5"/><circle cx="100" cy="91" r="5"/><circle cx="100" cy="125" r="5"/></g>
-              <g fill="#B8912F"><rect x="112" y="54" width="30" height="6" rx="3"/><rect x="112" y="88" width="24" height="6" rx="3"/><rect x="112" y="122" width="28" height="6" rx="3"/></g>
-              <rect x="104" y="150" width="32" height="8" rx="4" fill="#B8912F"/>
-              <path d="M178 70 l22 -14 M180 100 h26 M178 130 l22 14" stroke="#B8912F" stroke-width="4" stroke-linecap="round"/>
-              <path d="M62 70 l-22 -14 M60 100 h-26 M62 130 l-22 14" stroke="#B8912F" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-            </svg>
+            <img src="assets/img/urbanview-lounge.jpg" alt="Lounge Urbanview Mentari Kostel di Tarakan, properti kelolaan VOSS" width="691" height="489" loading="lazy">
           </div>
           <div class="tile__body">
             <span class="tag">CM</span>
@@ -469,6 +406,8 @@
         </ul>
       </div>
       <figure class="track" aria-labelledby="track-h">
+        <!-- foto: Teras Samarinda (2).jpg, Proyek Warunadwipa, Wikimedia Commons, CC0 -->
+        <img class="track__photo" src="assets/foto/teras-samarinda.jpg" alt="Teras Samarinda di tepi Sungai Mahakam" width="1280" height="520" loading="lazy">
         <div class="track__head">
           <div><small>Rekam jejak · Samarinda</small><h3 id="track-h">Okupansi sebelum dan sesudah dikelola VOSS</h3></div>
           <div class="track__big">+20–28<span>poin okupansi</span></div>
@@ -489,7 +428,7 @@
 <footer class="close" id="kontak">
   <svg class="vmark" viewBox="0 0 100 90" aria-hidden="true"><path d="M5 5 L50 85 L95 5" fill="none" stroke="#B8912F" stroke-width="6" stroke-linejoin="round"/></svg>
   <div class="wrap">
-    <img class="close__logo" src="voss-logo-silver.png" alt="VOSS Corporation" width="610" height="540" loading="lazy">
+    <img class="close__logo" src="voss-logo-silver.png" alt="VOSS Corporation" width="560" height="513" loading="lazy">
     <span class="eyebrow" style="color: var(--gold-soft)">Konsultasi</span>
     <h2>Ceritakan penginapan Anda, kami bantu pilihkan langkahnya</h2>
     <p class="sub">Kirim kota dan jumlah kamar lewat WhatsApp resmi VOSS; tim kami membalas untuk diskusi awal.</p>
