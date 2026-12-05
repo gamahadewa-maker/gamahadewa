@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOSS · Pengelolaan penginapan yang presisi · Konsep B+ Glass</title>
-<meta name="description" content="VOSS mengelola guest house, kostel, dan hotel milik Anda dengan SOP, tim di lokasi, dan sistem VOSS Stay. 18 properti di lima wilayah.">
+<meta name="description" content="VOSS mengelola guest house, kostel, dan hotel milik Anda dengan SOP, tim di lokasi, dan sistem VOSS Stay. 19 properti di lima wilayah.">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="theme-color" content="#EAEFF6">
 <meta property="og:title" content="VOSS · Penginapan Anda, dikelola dengan presisi"><meta property="og:image" content="https://vossglobal.id/voss-logo.png">
@@ -259,6 +259,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
    ===================================================================== */
 :root { --bg: #EAEFF6; --glass: rgba(255,255,255,.58); --glass-2: rgba(255,255,255,.30); --rim: rgba(255,255,255,.75); --blur: 26px; }
 body { background: var(--bg); }
+html, body { overflow-x: clip; }
 .aura { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background:
   radial-gradient(120% 80% at 50% -10%, #F7F9FC 0%, transparent 60%), var(--bg); }
 .aura i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 1; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
@@ -461,6 +462,21 @@ html.scroll-light .gl:hover::after { opacity: 1; }
 /* kaca putih: tanpa garis atas penuh */
 .gl { box-shadow: inset 0 -16px 30px -24px rgba(11,26,51,.12), 0 1px 1px rgba(11,26,51,.04), 0 10px 24px -14px rgba(11,26,51,.18), 0 40px 70px -40px rgba(11,26,51,.32) !important; }
 .gl--dark { box-shadow: 0 30px 60px -30px rgba(0,0,0,.6) !important; }
+
+/* ===== properti unggulan: Intown Hotel Nuance (foto asli dari Drive VOSS) ===== */
+.feat { display: block; margin-top: 28px; border-radius: 22px; padding: 10px; text-decoration: none; color: #fff; transition: transform .25s; max-width: 520px; }
+.feat:hover { transform: translateY(-2px); }
+.feat__pics { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; aspect-ratio: 16 / 8.2; }
+.feat__pics img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+.feat__pics .big { grid-row: span 2; }
+.feat__pics { overflow: hidden; border-radius: 14px; }
+.feat:hover .feat__pics img { transform: scale(1.03); }
+.feat__txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 14px 8px 6px; }
+.feat__txt .label { width: 100%; color: #C0C6CF; font-size: 11.5px; } .feat__txt .label b { color: var(--gold-soft); }
+.feat__txt > b { font: 600 20px/1.2 var(--font-display); letter-spacing: -.02em; }
+.feat__go { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--gold-soft); }
+.reg em.new { font-style: normal; font: 600 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #020D1F; background: var(--gold-soft); padding: 4px 7px; border-radius: 99px; margin-left: 8px; }
+.reg li a::after { margin-left: auto; padding-left: 10px; }
 </style>
 <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
 </head>
@@ -495,7 +511,7 @@ html.scroll-light .gl:hover::after { opacity: 1; }
           <a class="btn btn--glass" href="#kontak"><span>Jadwalkan konsultasi</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
           <a class="btn btn--line" href="#solusi">Jelajahi solusi</a>
         </div>
-        <div class="spec gl e"><div><b>18</b><span>properti</span></div><div><b>500+</b><span>kamar aktif</span></div><div><b>5</b><span>wilayah</span></div></div>
+        <div class="spec gl e"><div><b>19</b><span>properti</span></div><div><b>500+</b><span>kamar aktif</span></div><div><b>5</b><span>wilayah</span></div></div>
       </div>
       <div class="stack e" aria-hidden="true">
         <svg width="0" height="0"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#B8912F"/><stop offset="1" stop-color="#2B4C82"/></linearGradient></defs></svg>
@@ -519,7 +535,7 @@ html.scroll-light .gl:hover::after { opacity: 1; }
   <section class="statement" data-moment="word-highlight" aria-label="Janji VOSS">
     <div class="wrap"><div class="slab gl">
       <p class="label"><b>●</b> Satu pintu</p>
-      <p class="mo-wh__text">Apa pun masalah di penginapan Anda, VOSS punya solusinya: dari buku tamu sampai rekening bersama, dari satu kamar sampai <strong>delapan belas properti</strong> yang kami kelola hari ini.</p>
+      <p class="mo-wh__text">Apa pun masalah di penginapan Anda, VOSS punya solusinya: dari buku tamu sampai rekening bersama, dari satu kamar sampai <strong>sembilan belas properti</strong> yang kami kelola hari ini.</p>
     </div></div>
   </section>
 
@@ -603,11 +619,20 @@ html.scroll-light .gl:hover::after { opacity: 1; }
     <div class="wrap">
       <div>
         <p class="label"><b>●</b> Portofolio</p>
-        <h2 id="porto-h">18 penginapan di <em class="s">lima</em> wilayah</h2>
+        <h2 id="porto-h">19 penginapan di <em class="s">lima</em> wilayah</h2>
         <p class="sub">Dari guest house dan kostel hingga hotel dan resort. Buka satu wilayah, lalu ketuk properti untuk melihat lokasinya.</p>
+        <a class="feat gl gl--dark" href="https://www.google.com/maps/search/?api=1&amp;query=Intown%20Hotel%20Nuance%20IHN%20Suites%20Samarinda">
+          <div class="feat__pics">
+            <img class="big" src="foto/ihn-kamar-queen.jpg" alt="Kamar queen Intown Hotel Nuance dengan lampu headboard dan lukisan" width="1400" height="788" loading="lazy">
+            <img src="foto/ihn-lobi.jpg" alt="Meja resepsionis Intown Hotel Nuance dengan panel marmer" width="1400" height="788" loading="lazy">
+            <img src="foto/ihn-kamar-vip.jpg" alt="Kamar VIP Intown Hotel Nuance" width="1400" height="788" loading="lazy">
+          </div>
+          <div class="feat__txt"><span class="label"><b>●</b> Baru bergabung · Samarinda</span><b>Intown Hotel Nuance – IHN Suites</b><span class="feat__go">Lihat lokasi ↗</span></div>
+        </a>
       </div>
       <div class="reg">
-        <details class="gl gl--dark" open><summary>Samarinda<span>05</span></summary><ul>
+        <details class="gl gl--dark" open><summary>Samarinda<span>06</span></summary><ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Intown%20Hotel%20Nuance%20IHN%20Suites%20Samarinda">Intown Hotel Nuance – IHN Suites <em class="new">Baru</em></a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%20Samarinda%20Central%20Plaza%20Samarinda">GoodSleep Samarinda Central Plaza</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GoodSleep%20at%20Bigmall%20Samarinda">GoodSleep at Bigmall Samarinda</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=RedDoorz%20near%20Big%20Mall%20Samarinda">RedDoorz near Big Mall</a></li>
@@ -658,7 +683,7 @@ html.scroll-light .gl:hover::after { opacity: 1; }
       <div><b>Kemitraan</b><a href="https://vossglobal.id/management-agreement.html">Management Agreement</a><a href="https://vossglobal.id/sewa-properti.html">Sewa Properti</a><a href="https://vossglobal.id/channel-manager.html">Channel Manager</a></div>
       <div><b>Info</b><a href="https://vossglobal.id/kebijakan-privasi.html">Kebijakan Privasi</a><a href="https://vossglobal.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="https://stay.vossglobal.id">Masuk VOSS Stay</a></div>
     </nav>
-    <div class="legal"><span>© 2026 PT VOSS Global Propertindo · Foto Teras Samarinda: Proyek Warunadwipa, CC0</span><span>Konsep B+ · Precision Glass</span></div>
+    <div class="legal"><span>© 2026 PT VOSS Global Propertindo · Foto Teras Samarinda: Proyek Warunadwipa, CC0 · Foto Intown Hotel Nuance milik VOSS</span><span>Konsep B+ · Precision Glass</span></div>
   </div>
 </footer>
 <a class="wa-float" href="https://wa.me/6285117806969?text=Halo%20VOSS%2C%20saya%20ingin%20konsultasi%20tentang%20penginapan%20saya." aria-label="Chat WhatsApp VOSS"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>

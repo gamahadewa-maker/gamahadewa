@@ -13,3 +13,5 @@ boleh dipakai, diubah, dan dipakai komersial tanpa izin dan tanpa wajib mencantu
 Foto `urbanview-lounge.jpg` dan `urbanview-fasad.jpg` adalah foto properti asli Urbanview Mentari Kostel (kelolaan VOSS).
 
 Semua foto dipotong dan dikompres untuk web. Isinya tidak diubah.
+
+Foto `ihn-kamar-queen.jpg`, `ihn-lobi.jpg`, `ihn-kamar-vip.jpg` adalah foto asli Intown Hotel Nuance (IHN Suites) Samarinda dari Google Drive VOSS (folder IHN Inn Samarinda > Foto Property > Foto untuk Google Business Profile), diperkecil untuk web.
