@@ -1,0 +1,105 @@
+/* =========================================================================
+   VOSS glass layer: dimuat SETELAH site.css + v3.css di halaman dalam.
+   Menyelaraskan halaman dalam dengan beranda B+ (Precision Glass):
+   latar putih sejuk + aura, Inter Tight + Plus Jakarta Sans (label/angka),
+   tombol navy kaca dengan tepi gaya iOS, kartu kaca buram.
+   Markup dan skrip halaman tidak diubah, jadi paket, tabel, dan form pesan tetap jalan.
+   ========================================================================= */
+:root {
+  --bg: #F4F6F9; --card: rgba(255,255,255,.62); --paper: rgba(255,255,255,.62); --sand: #E9EEF5; --line: rgba(11,26,51,.1);
+  --fd: "Inter Tight", system-ui, sans-serif; --fb: "Inter Tight", system-ui, sans-serif; --mono: "Plus Jakarta Sans", system-ui, sans-serif;
+  --gold-soft: #EFE3C4;
+  --rim-corner: linear-gradient(135deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 9%, rgba(255,255,255,0) 24%, rgba(255,255,255,0) 76%, rgba(255,255,255,.35) 91%, rgba(255,255,255,.8) 100%);
+}
+html, body { overflow-x: clip; }
+body { background: var(--bg); font-family: var(--fb); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* aura latar (sama dengan beranda) */
+.aura { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.aura i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; animation: drift 26s ease-in-out infinite alternate; }
+.aura .a1 { width: 52vw; height: 52vw; left: -14vw; top: -12vw; background: radial-gradient(circle, #C9D6EA, transparent 65%); }
+.aura .a2 { width: 40vw; height: 40vw; right: -10vw; top: 30vh; background: radial-gradient(circle, rgba(201,161,66,.35), transparent 65%); animation-delay: -8s; }
+.aura .a3 { width: 46vw; height: 46vw; left: 30vw; bottom: -20vw; background: radial-gradient(circle, #D8E4F4, transparent 65%); animation-delay: -15s; }
+@keyframes drift { to { transform: translate3d(4vw, 3vh, 0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .aura i { animation: none; } }
+
+/* ---------- tipografi ---------- */
+.h2, .phero h1, .hero h1, h1, h2, h3 { font-family: var(--fd); font-weight: 500; letter-spacing: -.035em; }
+.h2 { font-size: clamp(34px, 3.8vw, 54px); line-height: 1.04; }
+.phero h1 em, .hero h1 em, .h2 em { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+.eyebrow, .card .tag, .mit .tag, .pill, .flinks b, .ktabs a, .jump a { font-family: var(--mono); }
+.eyebrow { letter-spacing: .08em; font-size: 12.5px; }
+.num, .price, .card .price { font-family: var(--fd); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.03em; }
+.card .price { font-weight: 500; }
+summary { font-family: var(--fd); font-weight: 500; letter-spacing: -.015em; font-size: 20px; }
+a { color: var(--blue, #2B4C82); }
+
+/* ---------- header: pil kaca melayang ---------- */
+.top { background: transparent; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding-top: 12px; }
+.top .wrap { height: 72px; position: relative; isolation: isolate; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.5));
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 1px 1px rgba(11,26,51,.04), 0 12px 30px -16px rgba(11,26,51,.28); }
+.top .wrap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--rim-corner);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+@media (min-width: 1001px) { .top { position: sticky; } }
+.brand img.logo-navy { height: 50px; }
+.nav a { font-size: 14.5px; }
+.ktabs { background: rgba(255,255,255,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); top: 96px; border-color: var(--line); }
+html { scroll-padding-top: 110px; }
+
+/* ---------- tombol: navy kaca (sama dengan beranda) ---------- */
+.btn-dark, .nav .btn, .nav .btn-light, .btn-light {
+  position: relative; isolation: isolate; color: #fff !important; border: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 48%, rgba(255,255,255,0) 52%), linear-gradient(180deg, rgba(16,34,66,.93) 0%, rgba(2,10,25,.96) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 28px -14px rgba(2,13,31,.75) !important; }
+.btn-dark::before, .nav .btn::before, .btn-light::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--rim-corner);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.btn-dark:hover, .nav .btn:hover, .btn-light:hover { color: #fff !important; filter: brightness(1.12); }
+.btn-out { border: 1px solid rgba(11,26,51,.18); background: rgba(255,255,255,.6); color: var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.btn-out:hover { background: #fff; color: var(--ink); border-color: var(--ink); }
+.dark .btn-light, .case .btn-light, .card.inv .btn-light { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.12)) !important; }
+.link { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* ---------- kartu & panel kaca ---------- */
+.card, .plan, .probs, .tbl, .form, .hero-card, .mini, .city {
+  background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.48)) !important;
+  border-color: rgba(255,255,255,.7) !important;
+  backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 1px 1px rgba(11,26,51,.04), 0 10px 24px -14px rgba(11,26,51,.18), 0 40px 70px -40px rgba(11,26,51,.3); }
+.card { border-radius: 22px; }
+.card.inv { background: linear-gradient(180deg, rgba(16,34,66,.94), rgba(2,10,25,.96)) !important; border-color: rgba(255,255,255,.12) !important; }
+.card .tag, .mit .tag { background: rgba(184,145,47,.14); color: #7A5D17; }
+.card.inv .tag { background: var(--gold-soft); color: var(--deep); }
+section[style*="background:#fff"], section[style*="background: #fff"], section[style*="background:#FFF"] { background: rgba(255,255,255,.35) !important; border-color: var(--line) !important; }
+[style*="background: #FFFFFF"], [style*="background:#FFFFFF"] { background: rgba(255,255,255,.62) !important; }
+.pk .no { background: rgba(11,26,51,.06); }
+
+/* bagian gelap: navy dalam dengan cahaya lembut */
+.dark, .case { background: radial-gradient(60% 120% at 85% 0%, rgba(43,76,130,.5), transparent 60%), radial-gradient(50% 100% at 10% 100%, rgba(201,161,66,.16), transparent 60%), #0B1A33; }
+.dark .card, .dark .mit, .dark .cmp, .dark .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)) !important; border-color: rgba(255,255,255,.14) !important; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+
+/* ---------- form (termasuk halaman Pesan) ---------- */
+.form input, .form select, input[type=text], input[type=tel], input[type=email], input[type=number], select, textarea { background: rgba(255,255,255,.7); border-color: rgba(11,26,51,.14) !important; border-radius: 12px; }
+.form input:focus, .form select:focus, input:focus, select:focus, textarea:focus { border-color: #2B4C82 !important; background: #fff; box-shadow: 0 0 0 4px rgba(43,76,130,.14); }
+
+/* ---------- footer ---------- */
+.foot-site { background: radial-gradient(60% 120% at 85% 0%, rgba(43,76,130,.55), transparent 60%), radial-gradient(50% 100% at 10% 100%, rgba(201,161,66,.18), transparent 60%), #0B1A33; }
+
+/* ---------- HP ---------- */
+@media (max-width: 1000px) {
+  .top { padding: 10px 10px 0; }
+  .top .wrap { height: 64px; }
+  .nav { top: 84px; left: 10px; right: 10px; border-radius: 20px; border: 0; background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.66)) !important;
+    backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 30px 60px -30px rgba(11,26,51,.45); }
+  .menu-btn { border-radius: 12px; background: rgba(255,255,255,.6); }
+  .ktabs { top: 84px; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top .wrap, .card, .plan, .form, .tbl { background: rgba(255,255,255,.94) !important; }
+}
+
+/* halaman Pesan: gaya inline lama diselaraskan */
+[style*="Cormorant Garamond"] { font-family: var(--fd) !important; font-weight: 500 !important; letter-spacing: -.035em; }
+#p_go { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 48%, rgba(255,255,255,0) 52%), linear-gradient(180deg, rgba(16,34,66,.93) 0%, rgba(2,10,25,.96) 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 28px -14px rgba(2,13,31,.75); font-weight: 600 !important; transition: transform .18s, filter .2s; }
+#p_go:hover { transform: translateY(-2px); filter: brightness(1.12); } #p_go:active { transform: translateY(1px) scale(.98); }

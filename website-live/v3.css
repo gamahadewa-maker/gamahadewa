@@ -1,0 +1,131 @@
+/* =========================================================================
+   VOSS v3 layer: dimuat SETELAH site.css di semua halaman dalam.
+   Mengubah tampilan ke desain sampel v3 (krem hangat, navy, emas,
+   Cormorant Garamond + Figtree) tanpa mengubah markup dan skrip halaman,
+   jadi semua fitur lama (paket, tabel banding, form pesan) tetap berjalan.
+   ========================================================================= */
+:root {
+  --navy: #0B1A33; --navy2: #13233F; --deep: #020D1F;
+  --line-d: rgba(192,198,207,.16); --line-d2: rgba(192,198,207,.22);
+  --silver: #E9ECF1; --mute-d: #C0C6CF; --text-d: #C3C9D3;
+  --ink: #0B1A33; --ink2: #4A5366; --ink3: #5A6273;
+  --accent: #8A6A1C;
+  --gold: #B8912F; --gold-soft: #E9D9AE; --gold-ink: #8A6A1C;
+  --bg: #F6F1E7; --card: #FFFDF8; --paper: #FFFDF8; --sand: #EDE4D3; --line: #E3D9C6;
+  --fd: "Cormorant Garamond", Georgia, serif;
+  --fb: "Figtree", system-ui, sans-serif;
+}
+body { font-size: 17px; line-height: 1.6; }
+a { color: var(--gold-ink); }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.num, .price { font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- type ---------- */
+.h2, .phero h1, .hero h1 { font-weight: 500; letter-spacing: -.01em; }
+.h2 { font-size: clamp(36px, 4.2vw, 54px); line-height: 1.06; }
+.phero h1 em, .hero h1 em { color: var(--gold-soft); }
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--gold-ink); letter-spacing: .16em; font-size: 12.5px; font-weight: 600; }
+.eyebrow::before { content: ""; flex: none; width: 22px; height: 12px;
+  background: linear-gradient(135deg, transparent 45%, var(--gold) 45% 55%, transparent 55%), linear-gradient(45deg, transparent 45%, var(--gold) 45% 55%, transparent 55%);
+  background-size: 50% 100%; background-repeat: no-repeat; background-position: left, right; }
+.dark .eyebrow { color: var(--gold-soft); }
+.lead { color: var(--ink2); }
+
+/* ---------- sections ---------- */
+section[style*="background:#fff"], section[style*="background: #fff"], section[style*="background:#FFF"] { background: var(--paper) !important; border-color: var(--line) !important; }
+.dark { background: var(--navy); }
+.phero { position: relative; overflow: hidden; }
+.phero::after { content: ""; position: absolute; right: -80px; bottom: -220px; width: 460px; height: 460px; border: 1px solid rgba(184,145,47,.3); transform: rotate(45deg); pointer-events: none; }
+.phero .wrap { position: relative; z-index: 1; }
+
+/* ---------- header (latar terang, logo navy tanpa kotak) ---------- */
+.top { background: rgba(246,241,231,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { height: 84px; }
+.brand img.logo-navy { width: auto; height: 62px; border: 0; border-radius: 0; }
+.nav a { color: var(--ink3); font-weight: 500; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink) !important; box-shadow: inset 0 -2px 0 var(--gold); }
+.nav .masuk { color: var(--ink3); }
+.nav .btn, .nav .btn-light { background: var(--navy); color: #fff !important; box-shadow: 0 10px 24px -12px rgba(11,26,51,.6); }
+.nav .btn:hover { background: #1C2B47; color: #fff; }
+.menu-btn { border-color: var(--line); background: var(--paper); border-radius: 50%; color: var(--ink); }
+.menu-btn svg path { stroke: currentColor; }
+.ktabs { background: var(--paper); border-color: var(--line); top: 84px; }
+.ktabs a { color: var(--ink3); }
+.ktabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gold); }
+html { scroll-padding-top: 96px; }
+
+/* ---------- buttons ---------- */
+.btn { transition: transform .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-light { background: var(--gold); color: var(--deep); }
+.btn-light:hover { background: #C9A142; color: var(--deep); }
+.btn-dark { background: var(--navy); color: #fff; box-shadow: 0 10px 24px -12px rgba(11,26,51,.6); }
+.btn-dark:hover { background: #1C2B47; color: #fff; }
+.btn-out { border-color: var(--navy); color: var(--navy); }
+.btn-out:hover { background: var(--navy); color: #fff; }
+.btn-ghost-d { border-color: rgba(192,198,207,.4); color: #fff; }
+.btn-ghost-d:hover { border-color: var(--gold-soft); color: #fff; }
+.link { color: var(--ink); border-bottom: 1.5px solid var(--gold); padding: 4px 0 3px; }
+.dark .link, .mit a { color: #fff; }
+
+/* ---------- cards & panels ---------- */
+.card, .plan, .probs, .tbl, .form { background: var(--paper); border-color: var(--line); }
+.card { border-radius: 20px; transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -32px rgba(11,26,51,.45); }
+.card.inv { background: var(--navy); border-color: var(--navy); }
+.card .tag, .mit .tag { display: inline-block; align-self: flex-start; letter-spacing: .12em; font-weight: 600; color: var(--gold-ink); background: var(--gold-soft); padding: 5px 12px; border-radius: 999px; }
+.card.inv .tag, .mit .tag { color: var(--deep); }
+.card .price { font-family: var(--fd); font-weight: 500; font-size: 40px; line-height: 1; }
+.pill { background: var(--gold-soft); color: var(--gold-ink); }
+.card.inv .pill { background: var(--gold); color: var(--deep); }
+.pk .no { background: var(--sand); color: var(--gold-ink); }
+.mit { background: rgba(255,255,255,.04); border-color: var(--line-d2); }
+.mit h3 { font-weight: 500; }
+.hero-card { background: rgba(255,255,255,.05); border-color: var(--line-d2); }
+.case { background: var(--navy); }
+.cmp { background: rgba(255,255,255,.04); border-color: var(--line-d2); }
+.cmp th.on, .cmp td.on { background: rgba(184,145,47,.1); }
+.cmp .here { color: var(--gold-soft); }
+.tbl th, .tbl td { border-top-color: var(--line); }
+.pr.ph { background: var(--sand); color: var(--ink3); }
+.flow li { border-top-color: var(--gold); }
+.flowv .hl, .cmflow .node.hl { background: var(--gold-soft); border-color: var(--gold-soft); }
+.check svg path, .check svg circle { stroke: var(--gold); }
+details { border-bottom-color: var(--line); }
+summary { font-family: var(--fd); font-size: 23px; font-weight: 600; }
+summary::after { color: var(--gold-ink); }
+.chips a { border-radius: 999px; }
+
+/* ---------- forms (termasuk halaman Pesan) ---------- */
+.form input, .form select { border-color: var(--line); border-radius: 12px; }
+.form input:focus, .form select:focus, input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(184,145,47,.18); }
+[style*="background: #FFFFFF"], [style*="background:#FFFFFF"] { background: var(--paper) !important; }
+[style*="border: 1px solid #DDE1E7"] { border-color: var(--line) !important; }
+[style*="background: #0B1A33"], [style*="background:#0B1A33"] { background: var(--navy) !important; }
+
+/* ---------- footer (latar gelap, logo silver asli tanpa latar) ---------- */
+.foot-site { background: var(--deep); color: var(--silver); }
+.foot-site a { color: var(--silver); }
+.foot-site a:hover { color: #fff; }
+.fcol img.logo-silver { width: 104px; height: auto; margin-bottom: 8px; }
+.flinks b { color: var(--gold-soft); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.fbar { border-top-color: rgba(192,198,207,.16); color: #8E97A6; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 1000px) {
+  .nav { background: var(--bg); top: 84px; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(11,26,51,.35); }
+  .nav a { border-bottom-color: var(--line); color: var(--ink); }
+  .nav .btn { margin-top: 12px; }
+}
+@media (max-width: 760px) {
+  .brand img.logo-navy { height: 54px; }
+  .card .price { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .card { transition: none; } .btn:hover, .card:hover { transform: none; } }
+
+/* ---------- studi kasus dengan foto asli Urbanview ---------- */
+.case__side { display: grid; gap: 18px; }
+.case__photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; border-radius: 16px; }
