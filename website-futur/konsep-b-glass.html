@@ -445,6 +445,22 @@ html.scroll-light .gl:hover::after { opacity: 1; }
 .flowrow span.hl::before, .device .soon::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
   background: linear-gradient(155deg, #fff 0%, rgba(255,255,255,.55) 16%, rgba(255,255,255,.1) 40%, rgba(126,177,226,.35) 62%, rgba(233,217,174,.95) 88%, #F3E6C2 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* ===== tepi kaca gaya iOS: tipis, hanya menyala di sudut kiri atas & kanan bawah ===== */
+:root { --rim-corner: linear-gradient(135deg,
+    rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 9%, rgba(255,255,255,0) 24%,
+    rgba(255,255,255,0) 76%, rgba(255,255,255,.35) 91%, rgba(255,255,255,.8) 100%); }
+.gl::before, .gl--dark::before, .btn--glass::before, .flowrow span.hl::before, .device .soon::before { padding: 1px !important; background: var(--rim-corner) !important; }
+.gl--dark::before { opacity: .7; }
+
+/* navy: tanpa halo luar dan garis dalam, sisakan kedalaman dan cahaya bawah yang lembut */
+.btn--glass { box-shadow: inset 0 -12px 20px -12px rgba(126,177,226,.42), 0 2px 4px rgba(11,26,51,.16), 0 18px 34px -14px rgba(11,26,51,.68); }
+.btn--glass:hover { box-shadow: inset 0 -12px 22px -10px rgba(126,177,226,.6), 0 2px 4px rgba(11,26,51,.16), 0 22px 40px -14px rgba(11,26,51,.72); }
+.flowrow span.hl, .device .soon { box-shadow: inset 0 -10px 18px -10px rgba(126,177,226,.42), 0 12px 26px -12px rgba(11,26,51,.55) !important; }
+
+/* kaca putih: tanpa garis atas penuh */
+.gl { box-shadow: inset 0 -16px 30px -24px rgba(11,26,51,.12), 0 1px 1px rgba(11,26,51,.04), 0 10px 24px -14px rgba(11,26,51,.18), 0 40px 70px -40px rgba(11,26,51,.32) !important; }
+.gl--dark { box-shadow: 0 30px 60px -30px rgba(0,0,0,.6) !important; }
 </style>
 <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
 </head>
